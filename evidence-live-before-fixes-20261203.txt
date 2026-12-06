@@ -1,0 +1,1063 @@
+
+########## generate
+bank-payments: wrote 42 files
+bank-openbanking: wrote 53 files
+bank-cardfraud: wrote 38 files
+ins-motorquotes: wrote 43 files
+ins-claims: wrote 43 files
+fin-marketdata: wrote 42 files
+
+########## apic lint
+  ok    bank-payments
+  ok    bank-openbanking
+  ok    bank-cardfraud
+  ok    ins-motorquotes
+  ok    ins-claims
+  ok    fin-marketdata
+
+########## JSONata subset check
+bank-cardfraud: 14 JSONata expressions checked
+bank-openbanking: 20 JSONata expressions checked
+bank-payments: 13 JSONata expressions checked
+fin-marketdata: 15 JSONata expressions checked
+ins-claims: 19 JSONata expressions checked
+ins-motorquotes: 12 JSONata expressions checked
+
+93 expressions, 0 errors, 0 warnings
+
+########## Lua unit tests
+--- lua
+bank-cardfraud / card-checks.lua: 48 passed, 0 failed
+bank-openbanking / consent-checks.lua: 15 passed, 0 failed
+bank-payments / payment-checks.lua: 27 passed, 0 failed
+fin-marketdata / fx-convert.lua: 21 passed, 0 failed
+ins-claims / claim-checks.lua + claim-queued.lua: 35 passed, 0 failed
+ins-motorquotes / eligibility.lua + rating.lua: 47 passed, 0 failed
+
+########## JSONata unit tests
+== bank-cardfraud / JSONata
+  ok    a failed checksum trips
+  ok    a passed checksum does not
+  ok    a missing flag trips (fails closed)
+  ok    expired trips
+  ok    ok does not
+  ok    invalid trips
+  ok    ok does not trip the invalid guard
+  ok    high risk trips
+  ok    medium does not
+  ok    low does not
+  ok    the allowance is 6 a minute
+  ok    weight 1 is the number 1
+  ok    weight 3 is the number 3
+  ok    weight is an integer (the gateway returns 500 for a non-integer)
+  ok    the allowance key is BIN then last four
+  ok    the key contains no full card number
+  ok    X-Test-Engine: flaky picks the flaky engine
+  ok    flaky is not down
+  ok    X-Test-Engine: down picks the dead engine
+  ok    no header: not flaky
+  ok    no header: not down
+  ok    an unknown value falls through to the live engine
+  ok    the flaky engine uses the gateway transaction id as its key
+  ok    30 is within stand-in
+  ok    30.01 is not
+  ok    5 is within stand-in
+  ok    1000 is not
+  ok    the security code is removed
+  ok    the card number is redacted
+  ok    Remove runs before the engine call and Redact too
+  ok    approved: decision and mode
+  ok    approved: id is the gateway transaction id
+  ok    approved: risk band and numeric score
+  ok    approved: card shows BIN and last four only
+  ok    approved: the engine saw a redacted number
+  ok    approved: the engine saw no security code
+  ok    approved: the response holds no card number
+  ok    approved: would report cvvSeen true if a code leaked
+  ok    approved after a retry: carries the engine call count
+  ok    approved after a retry: has no panSeen
+  ok    stand-in: decision and mode
+  ok    stand-in: has no upstream block
+== bank-openbanking / JSONata
+  ok    guard-expiry-invalid trips on "invalid"
+  ok    guard-expiry-invalid passes on "ok"
+  ok    guard-expiry-past trips on "past"
+  ok    guard-expiry-past passes on "ok"
+  ok    guard-expiry-too-far trips on "too-far"
+  ok    guard-expiry-too-far passes on "ok"
+  ok    no bearer trips
+  ok    a bearer passes
+  ok    no consent id trips
+  ok    a consent id passes
+  ok    no scope header trips the presence guard
+  ok    balances scope present passes
+  ok    balances scope absent trips
+  ok    transactions scope present passes
+  ok    transactions scope absent trips
+  ok    with no scope header the scope guard selects nothing - it would not stop the call
+  ok    toDate before fromDate trips
+  ok    toDate equal to fromDate passes
+  ok    toDate after fromDate passes
+  ok    no toDate passes
+  ok    dates compare across a year boundary
+  ok    no PSU-IP-Address is unattended
+  ok    with PSU-IP-Address is attended
+  ok    the limit is keyed on the account id
+  ok    the limit is 4 a day
+  ok    the switch looks for a limit
+  ok    the switch is false with no limit
+  ok    10 stays 10
+  ok    100 stays 100
+  ok    101 is clamped to 100
+  ok    1000 is clamped to 100
+  ok    0 is raised to 1
+  ok    1 stays 1
+  ok    the default is 25
+  ok    balances URL carries account and type
+  ok    transactions URL carries account, from date and the clamped limit
+  ok    cache key is client|account
+  ok    another account is another key
+  ok    another client is another key
+  ok    the cache lives 10 seconds
+  ok    balances echo the account and the normalised request id
+  ok    balances list two balance types
+  ok    balances show what the account system saw
+  ok    transactions report the dates and the limit the account system saw
+  ok    transactions without toDate drop the field
+  ok    consent response
+== bank-payments / JSONata
+  ok    missing Idempotency-Key trips the guard
+  ok    present Idempotency-Key passes
+  ok    missing Authorization trips the guard
+  ok    present Authorization passes
+  ok    invalid debtor IBAN trips the guard
+  ok    a missing debtor flag trips the guard (fails closed)
+  ok    a missing creditor flag trips the guard (fails closed)
+  ok    a missing precision flag trips the guard (fails closed)
+  ok    valid debtor IBAN passes
+  ok    invalid creditor IBAN trips the guard
+  ok    same account trips the guard
+  ok    different accounts pass
+  ok    bad precision trips the guard
+  ok    high value without a token trips the guard
+  ok    high value with a token passes
+  ok    standard value needs no token
+  ok    PAY-123 passes
+  ok    ABC-123 trips the guard
+  ok    an id with no dash trips the guard
+  ok    lower case pay- trips the guard
+  ok    cache key joins client, key, debtor and amount
+  ok    a different amount is a different cache key
+  ok    a different client is a different cache key
+  ok    receipt masks the middle of the debtor IBAN
+  ok    receipt never contains the full debtor IBAN
+  ok    receipt reports ACCEPTED
+  ok    receipt carries the amount and currency
+  ok    receipt shows the bearer was forwarded
+  ok    receipt shows how the core system was called
+  ok    receipt carries the idempotency key and band
+  ok    receipt id is the global transaction id
+  ok    receipt says the bearer was NOT forwarded when the core did not see it
+  ok    status lookup builds the upstream URL from the path parameter
+  ok    status response reads the id the core system saw
+== fin-marketdata / JSONata
+  ok    AAPL passes
+  ok    a single letter passes
+  ok    five letters pass
+  ok    six letters trip
+  ok    lower case trips
+  ok    mixed case trips
+  ok    a share class with a dot passes
+  ok    an injection attempt is too long
+  ok    depth=full selects the heavy case
+  ok    depth=top does not
+  ok    no depth does not
+  ok    full costs 5
+  ok    top costs 1
+  ok    the weight is a header on the request
+  ok    5 units a minute
+  ok    weight 5 is the integer 5
+  ok    weight 1 is the integer 1
+  ok    the allowance is per client and symbol
+  ok    another symbol is another allowance
+  ok    another client is another allowance
+  ok    the allowance sits inside the cache, so a cache hit costs nothing
+  ok    the price cache key is client|symbol|weight
+  ok    full depth is a different entry from top
+  ok    the price cache lasts 5 seconds
+  ok    the FX cache key is client|from|to|amount
+  ok    another pair is another key
+  ok    another amount is another key
+  ok    the FX cache lasts 30 seconds
+  ok    primary-down breaks the primary
+  ok    both-down breaks the primary too
+  ok    no hook leaves the primary alone
+  ok    both-down breaks the secondary
+  ok    primary-down leaves the secondary alone
+  ok    the primary URL names the feed and the symbol
+  ok    the secondary is on the other service
+  ok    the breaker opens after 3 failures in 30 seconds and recovers after 10
+  ok    the failover has two options, primary first
+  ok    price response
+  ok    conversion response
+  ok    an unsupported pair trips
+  ok    a supported pair passes
+  ok    a missing flag trips (fails closed)
+== ins-claims / JSONata
+  ok    guard-incident-invalid trips on "invalid"
+  ok    guard-incident-invalid passes "ok"
+  ok    guard-incident-invalid answers 422 with its message
+  ok    guard-incident-future trips on "future"
+  ok    guard-incident-future passes "ok"
+  ok    guard-incident-future answers 422 with its message
+  ok    guard-incident-late trips on "late"
+  ok    guard-incident-late passes "ok"
+  ok    guard-incident-late answers 422 with its message
+  ok    the claim reference is CLM- plus the gateway transaction id
+  ok    the reference is written to the request header X-Claim-Ref
+  ok    one claim is allowed per incident
+  ok    and the count never counts back down
+  ok    the key joins policy, date and type
+  ok    another policy is another key
+  ok    another date is another key
+  ok    another type is another key
+  ok    the key holds no personal data
+  ok    national id and date of birth are removed
+  ok    motor goes to case 1 only
+  ok    property goes to case 2 only
+  ok    travel goes to case 3 only
+  ok    each case sets the queue name
+  ok    the assessor URL carries the queue and posts the claim
+  ok    the assessor call is a POST
+  ok    X-Test-Assessor: down picks the failing endpoint
+  ok    anything else does not
+  ok    receipt basics
+  ok    receipt shows the queue and that no PII arrived
+  ok    injury flag is a boolean
+  ok    the receipt would show a leak
+  ok    CLM-1 passes
+  ok    a gateway-made reference passes
+  ok    PAY-1 trips
+  ok    no dash trips
+  ok    lower case trips
+  ok    lookup URL carries the id
+  ok    lookup response reads the id the claims system saw
+== ins-motorquotes / JSONata
+  ok    guard-dob-invalid trips on its own reason
+  ok    guard-dob-invalid ignores "under-age"
+  ok    guard-dob-invalid ignores "over-age"
+  ok    guard-dob-invalid passes "ok"
+  ok    guard-dob-invalid answers 422 with a message
+  ok    guard-under-age trips on its own reason
+  ok    guard-under-age ignores "dob-invalid"
+  ok    guard-under-age ignores "over-age"
+  ok    guard-under-age passes "ok"
+  ok    guard-under-age answers 422 with a message
+  ok    guard-over-age trips on its own reason
+  ok    guard-over-age ignores "dob-invalid"
+  ok    guard-over-age ignores "under-age"
+  ok    guard-over-age passes "ok"
+  ok    guard-over-age answers 422 with a message
+  ok    guard-licence-history trips on its own reason
+  ok    guard-licence-history ignores "dob-invalid"
+  ok    guard-licence-history ignores "under-age"
+  ok    guard-licence-history passes "ok"
+  ok    guard-licence-history answers 422 with a message
+  ok    guard-convictions trips on its own reason
+  ok    guard-convictions ignores "dob-invalid"
+  ok    guard-convictions ignores "under-age"
+  ok    guard-convictions passes "ok"
+  ok    guard-convictions answers 422 with a message
+  ok    guard-vehicle-value trips on its own reason
+  ok    guard-vehicle-value ignores "dob-invalid"
+  ok    guard-vehicle-value ignores "under-age"
+  ok    guard-vehicle-value passes "ok"
+  ok    guard-vehicle-value answers 422 with a message
+  ok    guard-vehicle-age trips on its own reason
+  ok    guard-vehicle-age ignores "dob-invalid"
+  ok    guard-vehicle-age ignores "under-age"
+  ok    guard-vehicle-age passes "ok"
+  ok    guard-vehicle-age answers 422 with a message
+  ok    the cache key joins every rating input
+  ok    a different date of birth is a different key
+  ok    a different licence length is a different key
+  ok    a different conviction count is a different key
+  ok    a different claim count is a different key
+  ok    a different registration is a different key
+  ok    a different vehicle year is a different key
+  ok    a different vehicle value is a different key
+  ok    a different cover is a different key
+  ok    a different excess is a different key
+  ok    a different client is a different key
+  ok    the cache lasts 60 seconds
+  ok    X-Test-Store: down picks the failing store
+  ok    another value does not
+  ok    the stored-by variable reads the instance that answered
+  ok    the fallback records "unavailable"
+  ok    the store is on two different services
+  ok    quote response
+  ok    premiums are numbers, not strings
+  ok    the template reads the quote id
+  ok    the template does not HTML-escape (triple braces throughout)
+  ok    the schedule type is plain text
+
+JSONata unit tests: 259 passed, 0 failed
+
+########## live test scripts: syntax
+  ok    tests/bank-payments.sh
+  ok    tests/bank-openbanking.sh
+  ok    tests/bank-cardfraud.sh
+  ok    tests/ins-motorquotes.sh
+  ok    tests/ins-claims.sh
+  ok    tests/fin-marketdata.sh
+
+########## live tests
+=========== bank-payments ===========
+base: https://bank-payments-product-sandbox-sample-org.nanogw.apic12.apps.ocp.example.com/1.0.0/bank-payments
+
+--- access control
+  ok    no client credentials are refused (HTTP 401)
+  ok    a wrong client secret is refused (HTTP 401)
+
+--- happy path
+  FAIL  a valid payment is accepted
+          expected HTTP 200, got 400
+          status=400 body=Bad Request
+  FAIL  status is ACCEPTED
+          .status -> '', expected 'ACCEPTED'
+          status=400 body=Bad Request
+  FAIL  amount reaches the core system unchanged
+          .amount -> '', expected '120.5'
+          status=400 body=Bad Request
+  FAIL  currency reaches the core system
+          .currency -> '', expected 'GBP'
+          status=400 body=Bad Request
+  FAIL  reference reaches the core system
+          .reference -> '', expected 'INV-1'
+          status=400 body=Bad Request
+  FAIL  creditor IBAN is returned in full
+          .creditorIban -> '', expected 'DE89370400440532013000'
+          status=400 body=Bad Request
+  FAIL  debtor account is masked
+          .debtorAccount -> '', expected to match '^GB[0-9]{2}\*{10}[0-9]{4}$'
+          status=400 body=Bad Request
+  ok    the full debtor IBAN is not in the receipt
+  FAIL  the core system was called with POST
+          .core.method -> '', expected 'POST'
+          status=400 body=Bad Request
+  FAIL  the core system was called on /echo
+          .core.path -> '', expected '/echo'
+          status=400 body=Bad Request
+  FAIL  the caller's bearer token was forwarded
+          .bearerForwarded -> '', expected 'true'
+          status=400 body=Bad Request
+  FAIL  standard band
+          .band -> '', expected 'standard'
+          status=400 body=Bad Request
+  FAIL  the idempotency key is echoed
+          .idempotencyKey -> '', expected 'k179631499727066'
+          status=400 body=Bad Request
+  FAIL  payment id is a gateway transaction id
+          .paymentId -> '', expected to match '^[0-9a-f-]{36}$'
+          status=400 body=Bad Request
+jq: parse error: Invalid numeric literal at line 1, column 4
+
+--- idempotency
+  FAIL  a replay is answered
+          expected HTTP 200, got 400
+          status=400 body=Bad Request
+  ok    a replay returns the first payment id (served from the cache)
+  FAIL  same key, different amount is a different request
+          expected HTTP 200, got 400
+          status=400 body=Bad Request
+  FAIL  and gets its own payment id
+          .paymentId -> '', expected to match '^[0-9a-f-]{36}$'
+          status=400 body=Bad Request
+jq: parse error: Invalid numeric literal at line 1, column 4
+  FAIL  payment id differs from the first
+          same id returned
+          status=400 body=Bad Request
+
+--- required headers
+  ok    missing Idempotency-Key (HTTP 400)
+  ok    with a message
+  ok    missing bearer token (HTTP 401)
+  ok    with a message
+  ok    the key check runs before the IBAN check (HTTP 400)
+
+--- contract validation
+  ok    rejected: {"creditorIban":"DE89370400440532013000","amount":10,"currency":"GBP"} (HTTP 400)
+  ok    rejected: {"debtorIban":"GB82WEST12345698765432","amount":10,"currency":"GBP"} (HTTP 400)
+  ok    rejected: {"debtorIban":"GB82WEST12345698765432","creditorIban":"DE89370400440532013000","currency": (HTTP 400)
+  ok    rejected: {"debtorIban":"GB82WEST12345698765432","creditorIban":"DE89370400440532013000","amount":10 (HTTP 400)
+  ok    rejected: {"debtorIban":"GB82WEST12345698765432","creditorIban":"DE89370400440532013000","amount":-5 (HTTP 400)
+  ok    rejected: {"debtorIban":"GB82WEST12345698765432","creditorIban":"DE89370400440532013000","amount":0, (HTTP 400)
+  ok    rejected: {"debtorIban":"GB82WEST12345698765432","creditorIban":"DE89370400440532013000","amount":10 (HTTP 400)
+  ok    rejected: {"debtorIban":"GB82WEST12345698765432","creditorIban":"DE89370400440532013000","amount":"t (HTTP 400)
+  ok    rejected: {"debtorIban":"GB82WEST12345698765432","creditorIban":"DE89370400440532013000","amount":10 (HTTP 400)
+  ok    a body that is not JSON (HTTP 400)
+
+--- business rules
+  ok    debtor IBAN with a bad checksum (HTTP 422)
+  ok    message names the field
+  ok    creditor IBAN with a bad checksum (HTTP 422)
+  ok    message names the field
+  ok    paying yourself (HTTP 422)
+  ok    message
+  ok    three decimal places (HTTP 422)
+  ok    message
+  FAIL  19.99 is a valid amount
+          expected HTTP 200, got 400
+          status=400 body=Bad Request
+  FAIL  an IBAN written in lower case with spaces is valid
+          expected HTTP 200, got 400
+          status=400 body=Bad Request
+
+--- approval limit
+  FAIL  exactly 10000 needs no approval
+          expected HTTP 200, got 400
+          status=400 body=Bad Request
+  FAIL  and is standard
+          .band -> '', expected 'standard'
+          status=400 body=Bad Request
+  ok    10000.01 needs an approval token (HTTP 428)
+  ok    message
+  FAIL  with a token it is accepted
+          expected HTTP 200, got 400
+          status=400 body=Bad Request
+  FAIL  and is marked high value
+          .band -> '', expected 'high'
+          status=400 body=Bad Request
+
+--- callers cannot send the gateway's own headers
+  ok    a forged X-Payment-Band does not skip approval (HTTP 428)
+  ok    a forged X-Debtor-Iban-Valid does not skip the checksum (HTTP 422)
+
+--- velocity: three payments a minute per debtor
+  ok    five approval rejections before any payment (HTTP 428)
+  FAIL  payment 1 of 3
+          expected HTTP 200, got 400
+          status=400 body=Bad Request
+  FAIL  payment 2 of 3
+          expected HTTP 200, got 400
+          status=400 body=Bad Request
+  FAIL  payment 3 of 3
+          expected HTTP 200, got 400
+          status=400 body=Bad Request
+  ok    payment 4 is refused (HTTP 429)
+  FAIL  a replay of payment 2 still answers after the limit is hit
+          expected HTTP 200, got 429
+          status=429 body=Too Many Requests
+  FAIL  a different debtor has its own allowance
+          expected HTTP 200, got 400
+          status=400 body=Bad Request
+
+--- payment status
+  ok    a valid payment id (HTTP 200)
+  ok    the id reaches the core system as a query parameter
+  ok    status
+  ok    an id that does not start PAY- (HTTP 400)
+  ok    message
+  ok    a SQL injection payload in the path is stopped (HTTP 500)
+  ok    the payload is not echoed back
+
+bank-payments: 40 passed, 28 failed, 0 skipped
+=========== bank-openbanking ===========
+base: https://bank-openbanking-product-sandbox-sample-org.nanogw.apic12.apps.ocp.example.com/1.0.0/bank-openbanking
+
+--- access control
+  ok    no client credentials are refused (HTTP 401)
+
+--- consents: expiry
+  ok    30 days ahead is accepted (HTTP 200)
+  ok    status is AWAITING_AUTHORISATION
+  ok    validDays is 30
+  ok    consentId is a gateway transaction id
+  ok    permissions are echoed
+  ok    today is accepted (HTTP 200)
+  ok    exactly 90 days is accepted (HTTP 200)
+  ok    91 days is refused (HTTP 422)
+  ok    with a message
+  ok    yesterday is refused (HTTP 422)
+  ok    with a message
+  ok    a date that does not exist is refused (HTTP 422)
+  ok    with a message
+  ok    the wrong format is refused (HTTP 422)
+
+--- consents: schema
+  ok    missing expirationDate (HTTP 400)
+  ok    missing permissions (HTTP 400)
+  ok    an empty permission list (HTTP 400)
+  ok    a permission that is not in the enum (HTTP 400)
+  ok    permissions that is not an array (HTTP 400)
+  ok    a body that is not JSON (HTTP 400)
+
+--- balances: happy path and request id
+  FAIL  a covered call is answered
+          expected HTTP 200, got 400
+          status=400 body=Bad Request
+  FAIL  the account id is returned
+          .accountId -> '', expected 'ACC-179631500314776'
+          status=400 body=Bad Request
+  FAIL  X-Request-Id was upper-cased by Transform
+          .requestId -> '', expected 'REQ-ABC'
+          status=400 body=Bad Request
+  FAIL  two balances
+          .balances|length -> '', expected '2'
+          status=400 body=Bad Request
+  FAIL  the account system saw the account
+          .upstream.accountId -> '', expected 'ACC-179631500314776'
+          status=400 body=Bad Request
+  FAIL  and the balances type
+          .upstream.type -> '', expected 'balances'
+          status=400 body=Bad Request
+  FAIL  the TPP's bearer was forwarded
+          .upstream.bearerForwarded -> '', expected 'true'
+          status=400 body=Bad Request
+  FAIL  a second read inside 10 seconds
+          expected HTTP 200, got 400
+          status=400 body=Bad Request
+  FAIL  is answered from the cache, with the first caller's request id
+          .requestId -> '', expected 'REQ-ABC'
+          status=400 body=Bad Request
+  FAIL  another account is a different cache entry
+          .requestId -> '', expected 'REQ-OTHER'
+          status=400 body=Bad Request
+  skip  cache expiry after 10 seconds (set NANOGW_SLOW_TESTS=1)
+
+--- balances: consent
+  ok    no bearer (HTTP 401)
+  ok    no consent id (HTTP 403)
+  ok    with a message
+  ok    no consent scope (HTTP 403)
+  ok    with a message
+  ok    a consent that does not cover balances (HTTP 403)
+  ok    with a message
+
+--- balances: Block
+  ok    a scanner user agent is blocked (HTTP 403)
+  ok    a second scanner user agent is blocked (HTTP 403)
+  ok    debug=true is blocked (HTTP 403)
+  ok    the admin flag is blocked (HTTP 403)
+  FAIL  debug=false is not blocked
+          expected HTTP 200, got 400
+          status=400 body=Bad Request
+  FAIL  an ordinary user agent is not blocked
+          expected HTTP 200, got 400
+          status=400 body=Bad Request
+
+--- balances: SQL injection filter
+  ok    an injection pattern in the account id is stopped (HTTP 500)
+
+--- balances: unattended calls
+  FAIL  unattended call 1 of 4
+          expected HTTP 200, got 400
+          status=400 body=Bad Request
+  FAIL  unattended call 2 of 4
+          expected HTTP 200, got 400
+          status=400 body=Bad Request
+  FAIL  unattended call 3 of 4
+          expected HTTP 200, got 400
+          status=400 body=Bad Request
+  FAIL  unattended call 4 of 4
+          expected HTTP 200, got 400
+          status=400 body=Bad Request
+  ok    the fifth unattended call is limited (HTTP 429)
+  FAIL  a call with PSU-IP-Address is not limited
+          expected HTTP 200, got 400
+          status=400 body=Bad Request
+  FAIL  another account has its own allowance
+          expected HTTP 200, got 400
+          status=400 body=Bad Request
+
+--- transactions: query validation
+  ok    fromDate is required (HTTP 400)
+  ok    fromDate in the wrong format (HTTP 400)
+  ok    toDate in the wrong format (HTTP 400)
+  ok    a limit that is not a number (HTTP 400)
+  ok    a limit of 0 (HTTP 400)
+  ok    a limit above 1000 (HTTP 400)
+  ok    toDate before fromDate (HTTP 400)
+  ok    with a message
+  ok    validation runs before the bearer check (HTTP 400)
+  ok    no bearer (HTTP 401)
+
+--- transactions: consent
+  ok    no consent id (HTTP 403)
+  ok    no consent scope (HTTP 403)
+  ok    a consent that does not cover transactions (HTTP 403)
+  ok    with a message
+
+--- transactions: page size
+  FAIL  a valid call
+          expected HTTP 200, got 400
+          status=400 body=Bad Request
+  FAIL  fromDate is returned
+          .fromDate -> '', expected '2026-11-03'
+          status=400 body=Bad Request
+  FAIL  the default page size is 25
+          .limit -> '', expected '25'
+          status=400 body=Bad Request
+  FAIL  the account system saw the account
+          .upstream.accountId -> '', expected 'ACC-179631500518305'
+          status=400 body=Bad Request
+  FAIL  the bearer was forwarded
+          .upstream.bearerForwarded -> '', expected 'true'
+          status=400 body=Bad Request
+  FAIL  a limit of 7 stays 7
+          .limit -> '', expected '7'
+          status=400 body=Bad Request
+  FAIL  a limit of 100 stays 100
+          .limit -> '', expected '100'
+          status=400 body=Bad Request
+  FAIL  a limit of 500 is clamped to 100
+          .limit -> '', expected '100'
+          status=400 body=Bad Request
+  FAIL  a limit of 1 stays 1
+          .limit -> '', expected '1'
+          status=400 body=Bad Request
+
+--- CORS
+  ok    a preflight from the TPP origin (HTTP 204)
+  ok    the TPP origin is allowed
+  ok    an unlisted origin gets no Allow-Origin (the catch-all deny rule)
+
+bank-openbanking: 51 passed, 27 failed, 1 skipped
+=========== bank-cardfraud ===========
+base: https://bank-cardfraud-product-sandbox-sample-org.nanogw.apic12.apps.ocp.example.com/1.0.0/bank-cardfraud
+
+--- access control
+  ok    no client credentials are refused (HTTP 401)
+
+--- happy path
+  ok    a small card-present payment is approved (HTTP 200)
+  ok    decision
+  ok    answered by the engine
+  FAIL  risk band is low
+          .riskBand -> 'null', expected 'low'
+          status=200 body={"authorisationId":"00000000-0000-4000-8000-237214eb764e","decision":"APPROVED","mode":"ONLINE","amount":20,"currency":"GBP","card":{},"upstream":{"cvvSeen":false,"dbg":[]}}
+  FAIL  risk score is 0
+          .riskScore -> 'null', expected '0'
+          status=200 body={"authorisationId":"00000000-0000-4000-8000-237214eb764e","decision":"APPROVED","mode":"ONLINE","amount":20,"currency":"GBP","card":{},"upstream":{"cvvSeen":false,"dbg":[]}}
+  FAIL  BIN is the first six digits
+          .card.bin -> 'null', expected '495307'
+          status=200 body={"authorisationId":"00000000-0000-4000-8000-237214eb764e","decision":"APPROVED","mode":"ONLINE","amount":20,"currency":"GBP","card":{},"upstream":{"cvvSeen":false,"dbg":[]}}
+  FAIL  last four is the last four
+          .card.last4 -> 'null', expected '1695'
+          status=200 body={"authorisationId":"00000000-0000-4000-8000-237214eb764e","decision":"APPROVED","mode":"ONLINE","amount":20,"currency":"GBP","card":{},"upstream":{"cvvSeen":false,"dbg":[]}}
+  FAIL  the engine was called with POST /echo
+          .upstream.path -> 'null', expected '/echo'
+          status=200 body={"authorisationId":"00000000-0000-4000-8000-237214eb764e","decision":"APPROVED","mode":"ONLINE","amount":20,"currency":"GBP","card":{},"upstream":{"cvvSeen":false,"dbg":[]}}
+  FAIL  the engine saw a redacted card number
+          .upstream.panSeen -> 'null', expected '*****'
+          status=200 body={"authorisationId":"00000000-0000-4000-8000-237214eb764e","decision":"APPROVED","mode":"ONLINE","amount":20,"currency":"GBP","card":{},"upstream":{"cvvSeen":false,"dbg":[]}}
+  ok    the engine saw no security code
+  ok    the response never contains the card number
+  ok    authorisation id is a gateway transaction id
+
+--- contract validation
+  ok    rejected: {"amount":10,"currency":"GBP","channel":"pos","merchant":{"id":"m","mcc":"5411", (HTTP 400)
+  ok    rejected: {"card":{"pan":"4111111111111111","expiry":"12/40"},"amount":10,"currency":"GBP" (HTTP 400)
+  ok    rejected: {"card":{"pan":"4111111111111111","expiry":"12/40","cvv":"123"},"currency":"GBP" (HTTP 400)
+  ok    rejected: {"card":{"pan":"4111111111111111","expiry":"12/40","cvv":"123"},"amount":0,"curr (HTTP 400)
+  ok    rejected: {"card":{"pan":"4111111111111111","expiry":"12/40","cvv":"123"},"amount":10,"cur (HTTP 400)
+  ok    rejected: {"card":{"pan":"4111111111111111","expiry":"12/40","cvv":"123"},"amount":10,"cur (HTTP 400)
+  ok    rejected: {"card":{"pan":"4111111111111111","expiry":"12/40","cvv":"123"},"amount":10,"cur (HTTP 400)
+  ok    rejected: {"card":{"pan":"4111111111111111","expiry":"12/40","cvv":"123"},"amount":10,"cur (HTTP 400)
+  ok    rejected: {"card":{"pan":"4111111111111111","expiry":"12/40","cvv":"abc"},"amount":10,"cur (HTTP 400)
+  ok    rejected: {"card":{"pan":"4111111111111111","expiry":"soon","cvv":"123"},"amount":10,"curr (HTTP 400)
+  ok    a body that is not JSON (HTTP 400)
+
+--- card checks (Lua)
+  FAIL  a number that fails the Luhn check
+          expected HTTP 422, got 200
+          status=200 body={"authorisationId":"00000000-0000-4000-8000-f3f9835e2b00","decision":"APPROVED","mode":"ONLINE","amount":20,"currency":"GBP","card":{},"upstream":{"cvvSeen":false,"dbg":[]}}
+  FAIL  with a message
+          body '{"authorisationId":"00000000-0000-4000-8000-f3f9835e2b00","decision":"APPROVED","mode":"ONLINE","amount":20,"currency":"GBP","card":{},"upstream":{"cvvSeen":false,"dbg":[]}}', expected 'card number failed the checksum'
+          status=200 body={"authorisationId":"00000000-0000-4000-8000-f3f9835e2b00","decision":"APPROVED","mode":"ONLINE","amount":20,"currency":"GBP","card":{},"upstream":{"cvvSeen":false,"dbg":[]}}
+  FAIL  a number made of letters
+          expected HTTP 422, got 200
+          status=200 body={"authorisationId":"00000000-0000-4000-8000-0f79da831c50","decision":"APPROVED","mode":"ONLINE","amount":10,"currency":"GBP","card":{},"upstream":{"cvvSeen":false,"dbg":[]}}
+  ok    spaces in the number are tolerated (HTTP 200)
+  ok    a forged X-Pan-Valid header changes nothing (HTTP 200)
+  FAIL  an expired card
+          expected HTTP 422, got 200
+          status=200 body={"authorisationId":"00000000-0000-4000-8000-9775c1a4e4f7","decision":"APPROVED","mode":"ONLINE","amount":10,"currency":"GBP","card":{},"upstream":{"cvvSeen":false,"dbg":[]}}
+  FAIL  with a message
+          body '{"authorisationId":"00000000-0000-4000-8000-9775c1a4e4f7","decision":"APPROVED","mode":"ONLINE","amount":10,"currency":"GBP","card":{},"upstream":{"cvvSeen":false,"dbg":[]}}', expected 'card has expired'
+          status=200 body={"authorisationId":"00000000-0000-4000-8000-9775c1a4e4f7","decision":"APPROVED","mode":"ONLINE","amount":10,"currency":"GBP","card":{},"upstream":{"cvvSeen":false,"dbg":[]}}
+  FAIL  month 13
+          expected HTTP 422, got 200
+          status=200 body={"authorisationId":"00000000-0000-4000-8000-6c3ede742553","decision":"APPROVED","mode":"ONLINE","amount":10,"currency":"GBP","card":{},"upstream":{"cvvSeen":false,"dbg":[]}}
+  FAIL  with a message
+          body '{"authorisationId":"00000000-0000-4000-8000-6c3ede742553","decision":"APPROVED","mode":"ONLINE","amount":10,"currency":"GBP","card":{},"upstream":{"cvvSeen":false,"dbg":[]}}', expected 'expiry must be a real month written MM/YY'
+          status=200 body={"authorisationId":"00000000-0000-4000-8000-6c3ede742553","decision":"APPROVED","mode":"ONLINE","amount":10,"currency":"GBP","card":{},"upstream":{"cvvSeen":false,"dbg":[]}}
+
+--- risk bands
+  ok    a medium-risk payment is approved (HTTP 200)
+  FAIL  band
+          .riskBand -> 'null', expected 'medium'
+          status=200 body={"authorisationId":"00000000-0000-4000-8000-6223ee25b230","decision":"APPROVED","mode":"ONLINE","amount":600,"currency":"GBP","card":{},"upstream":{"cvvSeen":false,"dbg":[]}}
+  FAIL  score
+          .riskScore -> 'null', expected '3'
+          status=200 body={"authorisationId":"00000000-0000-4000-8000-6223ee25b230","decision":"APPROVED","mode":"ONLINE","amount":600,"currency":"GBP","card":{},"upstream":{"cvvSeen":false,"dbg":[]}}
+  FAIL  a high-risk payment is declined
+          expected HTTP 403, got 200
+          status=200 body={"authorisationId":"00000000-0000-4000-8000-ad8c72cb716d","decision":"APPROVED","mode":"ONLINE","amount":2500,"currency":"GBP","card":{},"upstream":{"cvvSeen":false,"dbg":[]}}
+  FAIL  with a message
+          body '{"authorisationId":"00000000-0000-4000-8000-ad8c72cb716d","decision":"APPROVED","mode":"ONLINE","amount":2500,"currency":"GBP","card":{},"upstream":{"cvvSeen":false,"dbg":[]}}', expected 'declined: risk'
+          status=200 body={"authorisationId":"00000000-0000-4000-8000-ad8c72cb716d","decision":"APPROVED","mode":"ONLINE","amount":2500,"currency":"GBP","card":{},"upstream":{"cvvSeen":false,"dbg":[]}}
+  ok    a forged X-Risk-Band header changes nothing (HTTP 200)
+  FAIL  band is still low
+          .riskBand -> 'high', expected 'low'
+          status=200 body={"authorisationId":"00000000-0000-4000-8000-4305b8670757","decision":"APPROVED","mode":"ONLINE","amount":20,"currency":"GBP","riskBand":"high","card":{},"upstream":{"cvvSeen":false,"dbg":[]}}
+
+--- weighted allowance (6 a minute per card)
+  ok    medium authorisation 1 costs 3 (HTTP 200)
+  ok    medium authorisation 2 costs 3 (6 used) (HTTP 200)
+  FAIL  medium authorisation 3 is over the allowance
+          expected HTTP 429, got 200
+          status=200 body={"authorisationId":"00000000-0000-4000-8000-da9f62e5df05","decision":"APPROVED","mode":"ONLINE","amount":600,"currency":"GBP","card":{},"upstream":{"cvvSeen":false,"dbg":[]}}
+  FAIL  even a low one is refused once the allowance is spent
+          expected HTTP 429, got 200
+          status=200 body={"authorisationId":"00000000-0000-4000-8000-5076da94b4e8","decision":"APPROVED","mode":"ONLINE","amount":20,"currency":"GBP","card":{},"upstream":{"cvvSeen":false,"dbg":[]}}
+  ok    another card has its own allowance (HTTP 200)
+  ok    low authorisation 1 costs 1 (HTTP 200)
+  ok    low authorisation 2 costs 1 (HTTP 200)
+  ok    low authorisation 3 costs 1 (HTTP 200)
+  ok    low authorisation 4 costs 1 (HTTP 200)
+  ok    low authorisation 5 costs 1 (HTTP 200)
+  ok    low authorisation 6 costs 1 (HTTP 200)
+  FAIL  the seventh low authorisation is over the allowance
+          expected HTTP 429, got 200
+          status=200 body={"authorisationId":"00000000-0000-4000-8000-6de3776e3e9c","decision":"APPROVED","mode":"ONLINE","amount":20,"currency":"GBP","card":{},"upstream":{"cvvSeen":false,"dbg":[]}}
+  FAIL  declined high-risk requests...
+          expected HTTP 403, got 200
+          status=200 body={"authorisationId":"00000000-0000-4000-8000-e60c1d285955","decision":"APPROVED","mode":"ONLINE","amount":2500,"currency":"GBP","card":{},"upstream":{"cvvSeen":false,"dbg":[]}}
+  ok    ...do not use any of the allowance (HTTP 200)
+
+--- retry
+  ok    an engine that fails once is retried (HTTP 200)
+  ok    the caller still gets an online answer
+  FAIL  the engine saw a second attempt
+          .upstream.engineCall -> 'null', expected '2'
+          status=200 body={"authorisationId":"00000000-0000-4000-8000-21902e004934","decision":"APPROVED","mode":"ONLINE","amount":20,"currency":"GBP","card":{},"upstream":{"cvvSeen":false,"dbg":[]}}
+
+--- stand-in
+  ok    engine down, 25 is approved in stand-in (HTTP 200)
+  FAIL  mode is STAND_IN
+          .mode -> 'ONLINE', expected 'STAND_IN'
+          status=200 body={"authorisationId":"00000000-0000-4000-8000-12921210d54b","decision":"APPROVED","mode":"ONLINE","amount":25,"currency":"GBP","card":{},"upstream":{"cvvSeen":false,"dbg":[]}}
+  ok    decision is APPROVED
+  ok    engine down, exactly 30 is approved in stand-in (HTTP 200)
+  FAIL  mode is STAND_IN
+          .mode -> 'ONLINE', expected 'STAND_IN'
+          status=200 body={"authorisationId":"00000000-0000-4000-8000-1d4600495f71","decision":"APPROVED","mode":"ONLINE","amount":30,"currency":"GBP","card":{},"upstream":{"cvvSeen":false,"dbg":[]}}
+  FAIL  engine down, 30.01 is refused
+          expected HTTP 503, got 200
+          status=200 body={"authorisationId":"00000000-0000-4000-8000-33d336e99a4d","decision":"APPROVED","mode":"ONLINE","amount":30.01,"currency":"GBP","card":{},"upstream":{"cvvSeen":false,"dbg":[]}}
+  FAIL  with a message
+          body '{"authorisationId":"00000000-0000-4000-8000-33d336e99a4d","decision":"APPROVED","mode":"ONLINE","amount":30.01,"currency":"GBP","card":{},"upstream":{"cvvSeen":false,"dbg":[]}}', expected 'authorisation service unavailable'
+          status=200 body={"authorisationId":"00000000-0000-4000-8000-33d336e99a4d","decision":"APPROVED","mode":"ONLINE","amount":30.01,"currency":"GBP","card":{},"upstream":{"cvvSeen":false,"dbg":[]}}
+
+--- CORS
+  ok    no origin is allowed to call this API from a browser
+
+bank-cardfraud: 38 passed, 27 failed, 0 skipped
+=========== ins-motorquotes ===========
+base: https://ins-motorquotes-product-sandbox-sample-org.nanogw.apic12.apps.ocp.example.com/1.0.0/ins-motorquotes
+
+--- access control
+  ok    no client credentials are refused (HTTP 401)
+
+--- happy path
+  ok    a standard quote is answered (HTTP 200)
+  ok    status
+  ok    driver age is worked out from the date of birth
+  ok    annual premium: (420 + 80) x 1.00 x 0.94
+  ok    monthly premium: 470 x 1.1 / 12
+  ok    currency
+  ok    cover is echoed
+  ok    quote id is a gateway transaction id
+  ok    the quote was stored on an instance
+  ok    the store was available
+
+--- pricing
+  ok    age 22 (x1.8)
+  ok    age 27 (x1.3)
+  ok    age 70 (x1.25)
+  ok    one conviction (+20 points)
+  ok    two claims (+24 points)
+  ok    licence under two years (+30 points)
+  ok    third party, fire and theft
+  ok    third party only
+  ok    no excess, no discount
+  ok    100 excess is 3% off
+  ok    500 excess is 10% off
+  ok    a risky quote is still answered (HTTP 200)
+  ok    over 2500 a year
+  ok    is referred to an underwriter
+
+--- appetite rules
+  ok    under 18 (HTTP 422)
+  ok    with the reason
+  ok    exactly 18 is accepted (HTTP 200)
+  ok    over 85 (HTTP 422)
+  ok    with the reason
+  ok    exactly 85 is accepted (HTTP 200)
+  ok    a licence held longer than the driver could have (HTTP 422)
+  ok    with the reason
+  ok    a licence held since 17 is accepted (HTTP 200)
+  ok    four convictions (HTTP 422)
+  ok    with the reason
+  ok    three convictions are accepted (HTTP 200)
+  ok    a vehicle worth more than 100000 (HTTP 422)
+  ok    with the reason
+  ok    a vehicle worth exactly 100000 is accepted (HTTP 200)
+  ok    a vehicle over 25 years old (HTTP 422)
+  ok    with the reason
+  ok    a 25 year old vehicle is accepted (HTTP 200)
+  ok    a date of birth that does not exist (HTTP 422)
+  ok    with the reason
+  ok    the first failing rule is the one reported (HTTP 422)
+  ok    age comes before convictions
+  ok    a forged X-Eligibility header changes nothing (HTTP 422)
+  ok    forged premium headers change nothing
+  ok    and the status stays REFERRED
+
+--- caching
+  ok    first request (HTTP 200)
+  ok    an identical request inside 60 seconds returns the first quote id
+  ok    a different excess is priced afresh
+  ok    with its own quote id
+  ok    a different vehicle is a different quote
+  skip  cache expiry after 60 seconds (set NANOGW_SLOW_TESTS=1)
+
+--- load-balanced quote store
+  ok    six quotes were stored on 2 different instances
+
+--- store outage
+  ok    a quote is still answered when the store is down (HTTP 200)
+  ok    the response says the store was unavailable
+  ok    and the premium is unaffected
+
+--- contract validation
+  ok    rejected: del(.driver) (HTTP 400)
+  ok    rejected: del(.vehicle) (HTTP 400)
+  ok    rejected: del(.cover) (HTTP 400)
+  ok    rejected: del(.voluntaryExcess) (HTTP 400)
+  ok    rejected: .cover="gold" (HTTP 400)
+  ok    rejected: .voluntaryExcess=300 (HTTP 400)
+  ok    rejected: .driver.licenceYears=-1 (HTTP 400)
+  ok    rejected: .driver.convictions="none" (HTTP 400)
+  ok    rejected: .driver.dateOfBirth="1 Jan 1990" (HTTP 400)
+  ok    rejected: .vehicle.value=-5 (HTTP 400)
+  ok    rejected: .vehicle.registration="TOOLONGREG" (HTTP 400)
+  ok    a body that is not JSON (HTTP 400)
+
+--- policy schedule
+  ok    a schedule is rendered (HTTP 200)
+  ok    as plain text
+  ok    with a title
+  ok    the quote
+  ok    the holder
+  ok    the vehicle
+  ok    the premium
+  ok    the start date
+  ok    a name with punctuation (HTTP 200)
+  ok    is not HTML-escaped in a plain text document
+  ok    a schedule without a holder (HTTP 400)
+  ok    a premium that is not a number (HTTP 400)
+
+ins-motorquotes: 83 passed, 0 failed, 1 skipped
+=========== ins-claims ===========
+base: https://ins-claims-product-sandbox-sample-org.nanogw.apic12.apps.ocp.example.com/1.0.0/ins-claims
+
+--- access control
+  ok    no client credentials are refused (HTTP 401)
+
+--- happy path
+  ok    a motor claim is received (HTTP 200)
+  ok    status
+  ok    triage is standard
+  ok    no injury
+  ok    the claimant's name is passed on
+  ok    routed to the motor queue
+  ok    the assessor was called with POST /echo
+  ok    the assessor did not receive the national id
+  ok    the assessor did not receive the date of birth
+  ok    the national id is nowhere in the response
+  ok    claim reference
+
+--- queue routing
+  ok    property claims go to the property queue
+  ok    travel claims go to the travel queue
+
+--- triage
+  ok    100 is fast-track
+  ok    500 is fast-track
+  ok    20000 is complex
+  ok    an injury makes a small claim complex
+  ok    and sets the injury flag
+  ok    hospital counts as an injury
+  ok    a forged X-Triage header changes nothing
+
+--- incident date
+  ok    today is accepted (HTTP 200)
+  ok    exactly 30 days ago is accepted (HTTP 200)
+  ok    31 days ago is refused (HTTP 422)
+  ok    with a message
+  ok    tomorrow is refused (HTTP 422)
+  ok    with a message
+  ok    a date that does not exist is refused (HTTP 422)
+  ok    with a message
+  ok    a forged X-Incident-Status header changes nothing (HTTP 422)
+
+--- duplicate claims (CountLimit)
+  ok    the first report is accepted (HTTP 200)
+  ok    the same policy, date and type again is refused (HTTP 429)
+  ok    with the plain Too Many Requests text
+  ok    another incident date is accepted (HTTP 200)
+  ok    another claim type is accepted (HTTP 200)
+  ok    another policy is accepted (HTTP 200)
+  ok    a late claim is refused (HTTP 422)
+  ok    and refused again, not as a duplicate (HTTP 422)
+  ok    a refused claim does not use up the policy's one report (HTTP 200)
+
+--- assessor outage
+  FAIL  the claim is accepted although the assessor is down
+          expected HTTP 202, got 500
+          status=500 body=Internal Server Error
+  FAIL  status is QUEUED
+          .status -> '', expected 'QUEUED'
+          status=500 body=Internal Server Error
+  FAIL  it still has a claim reference
+          .claimRef -> '', expected to match '^CLM-[0-9a-f-]{36}$'
+          status=500 body=Internal Server Error
+  FAIL  and a triage
+          .triage -> '', expected 'fast-track'
+          status=500 body=Internal Server Error
+  FAIL  and tells the claimant what happens next
+          body does not contain 'An assessor will be assigned shortly.'
+          status=500 body=Internal Server Error
+  ok    filing it again is a duplicate (the first one counted) (HTTP 429)
+
+--- contract validation
+  ok    rejected: del(.policyNumber) (HTTP 400)
+  ok    rejected: del(.claimant) (HTTP 400)
+  ok    rejected: del(.incident) (HTTP 400)
+  ok    rejected: del(.claimant.nationalId) (HTTP 400)
+  ok    rejected: del(.claimant.dateOfBirth) (HTTP 400)
+  ok    rejected: del(.incident.type) (HTTP 400)
+  ok    rejected: del(.incident.description) (HTTP 400)
+  ok    rejected: del(.incident.estimatedLoss) (HTTP 400)
+  ok    rejected: .policyNumber="123456" (HTTP 400)
+  ok    rejected: .policyNumber="POL-12" (HTTP 400)
+  ok    rejected: .incident.type="marine" (HTTP 400)
+  ok    rejected: .incident.estimatedLoss=-1 (HTTP 400)
+  ok    rejected: .incident.estimatedLoss="lots" (HTTP 400)
+  ok    rejected: .incident.date="yesterday" (HTTP 400)
+  ok    a body that is not JSON (HTTP 400)
+
+--- lookup
+  ok    a claim reference is found (HTTP 200)
+  ok    the claims system saw the id
+  ok    status
+  ok    an id that does not start CLM- (HTTP 400)
+  ok    with a message
+  ok    an id with no prefix (HTTP 400)
+  ok    an injection pattern in the id is stopped (HTTP 500)
+
+ins-claims: 62 passed, 5 failed, 0 skipped
+=========== fin-marketdata ===========
+base: https://fin-marketdata-product-sandbox-sample-org.nanogw.apic12.apps.ocp.example.com/1.0.0/fin-marketdata
+
+--- access control
+  ok    no client credentials are refused (HTTP 401)
+
+--- query and symbol validation
+  ok    depth must be top or full (HTTP 400)
+  ok    a lower-case symbol (HTTP 400)
+  ok    with a message
+  ok    a six character symbol (HTTP 400)
+  ok    a mixed-case symbol (HTTP 400)
+
+--- happy path (primary feed)
+  ok    a price is answered (HTTP 200)
+  ok    the symbol is echoed
+  ok    top-of-book costs 1
+  ok    the primary feed answered
+  ok    snapshot id is a gateway transaction id
+  ok    depth=top costs 1
+  ok    depth=full is answered (HTTP 200)
+  ok    depth=full costs 5
+
+--- cache
+  ok    a repeat inside 5 seconds returns the first snapshot
+jq: parse error: Invalid numeric literal at line 1, column 4
+  ok    full depth is a different cache entry
+  ok    another symbol is a different cache entry
+  skip  cache expiry after 5 seconds (set NANOGW_SLOW_TESTS=1)
+
+--- allowance (5 a minute per client and symbol, charged only on a cache miss)
+  ok    a full-depth call takes the whole allowance (HTTP 200)
+  ok    repeat 1 is a cache hit and costs nothing (HTTP 200)
+  ok    repeat 2 is a cache hit and costs nothing (HTTP 200)
+  ok    repeat 3 is a cache hit and costs nothing (HTTP 200)
+  ok    repeat 4 is a cache hit and costs nothing (HTTP 200)
+  ok    repeat 5 is a cache hit and costs nothing (HTTP 200)
+  ok    a top-of-book call for the same symbol is over the allowance (HTTP 429)
+  ok    with the plain Too Many Requests text
+  ok    another symbol has its own allowance (HTTP 200)
+
+--- failover and circuit breaker
+  ok    both feeds down (HTTP 503)
+  ok    with a message
+  ok    primary down: the call is still answered (HTTP 200)
+  ok    by the secondary feed
+  ok    primary down again (third reported failure) (HTTP 200)
+  ok    by the secondary feed
+  ok    no hook, but the breaker is open (HTTP 200)
+  ok    the secondary answers without trying the primary
+  skip  breaker recovery after 10 seconds (set NANOGW_SLOW_TESTS=1)
+
+--- FX conversion
+  ok    GBP to EUR (HTTP 200)
+  ok    from
+  ok    to
+  ok    rate
+  ok    100 GBP is 116.46 EUR
+  ok    100 USD is 15000 JPY
+  ok    100 JPY is 0.67 USD
+  ok    10 EUR is 8.59 GBP
+  ok    the same currency keeps the amount
+  ok    a forged X-Fx-Converted header changes nothing
+  ok    an unsupported currency (HTTP 422)
+  ok    with a message
+  ok    an unsupported source currency (HTTP 422)
+
+--- FX contract validation
+  ok    rejected: {"to":"EUR","amount":100} (HTTP 400)
+  ok    rejected: {"from":"GBP","amount":100} (HTTP 400)
+  ok    rejected: {"from":"GBP","to":"EUR"} (HTTP 400)
+  ok    rejected: {"from":"gbp","to":"EUR","amount":100} (HTTP 400)
+  ok    rejected: {"from":"GBPX","to":"EUR","amount":100} (HTTP 400)
+  ok    rejected: {"from":"GBP","to":"EUR","amount":0} (HTTP 400)
+  ok    rejected: {"from":"GBP","to":"EUR","amount":-5} (HTTP 400)
+  ok    rejected: {"from":"GBP","to":"EUR","amount":"lots"} (HTTP 400)
+  ok    rejected: {"from":"GBP","to":"EUR","amount":2000000000} (HTTP 400)
+  ok    a body that is not JSON (HTTP 400)
+
+--- CORS
+  ok    a preflight from the dashboard (HTTP 204)
+  ok    the dashboard origin is allowed
+  ok    another origin gets no Allow-Origin (the catch-all deny rule)
+
+fin-marketdata: 60 passed, 0 failed, 2 skipped
+
+##########
+FAILED:
+  - live tests bank-payments
+  - live tests bank-openbanking
+  - live tests bank-cardfraud
+  - live tests ins-claims

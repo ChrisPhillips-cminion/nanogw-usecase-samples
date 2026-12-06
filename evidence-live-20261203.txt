@@ -1,0 +1,25 @@
+# live matrices, 2026-12-03 (after the token fix; cardfraud + ins-claims still on stale revisions)
+
+########## tests/bank-payments.sh
+
+bank-payments: 68 passed, 0 failed, 0 skipped
+
+########## tests/bank-openbanking.sh
+
+bank-openbanking: 78 passed, 0 failed, 1 skipped
+
+########## tests/ins-motorquotes.sh
+
+ins-motorquotes: 83 passed, 0 failed, 1 skipped
+
+########## tests/fin-marketdata.sh
+
+fin-marketdata: 60 passed, 0 failed, 2 skipped
+
+########## tests/ins-claims.sh
+
+ins-claims: 62 passed, 5 failed, 0 skipped
+
+########## tests/bank-cardfraud.sh
+
+bank-cardfraud: 38 passed, 27 failed, 0 skipped

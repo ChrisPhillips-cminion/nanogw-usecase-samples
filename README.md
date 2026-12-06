@@ -13,6 +13,10 @@ policies the way a real bank, insurer or finance firm would need to.
 | [`ins-claims`](ins-claims) | First notice of loss | `POST /claims`, `GET /claims/{claimId}` |
 | [`fin-marketdata`](fin-marketdata) | Market data and FX | `GET /prices/{symbol}`, `POST /fx/convert` |
 
+`VALIDATION.md` is the measured report (what passed, what did not, and why);
+`WRITEUP.md` is the same thing written for whoever authors the next sample - the
+four traps these six hit on the live gateway and the rules that avoid them.
+
 The backend for every API is the sample echo service in the `pi-sample`
 namespace (`echo` and `echo2`). It returns what it received, so the tests can
 prove what the gateway sent upstream: a redacted card number, a missing
@@ -34,70 +38,53 @@ to be proved: `ins-claims` caught `InternalError` on its assessment calls, which
 instead of the documented `202 QUEUED`; the published `bank-cardfraud` is a
 debug build that approves a card failing the Luhn check.
 
+`VALIDATION.md` has the measured table, the reproductions, the token rule that
+`SetAuthorization` really enforces, and what could not be verified (Lua 5.1,
+the TTL waits, and the two republishes).
+
 ## Layout
 
 ```
 .apistudio-projects          project registry (generated)
 <project>/                   one folder per project: the API Studio resources (generated)
-lua/<project>/*.lua          Lua sources, embedded verbatim in the LuaScript policies
+lua/<project>/*.lua          Lua scripts; the generator embeds them in the LuaScript policies
+scripts/nanolib.py           the generator library
+scripts/projects/*.py        one module per project: policies, flow and OpenAPI document
+scripts/generate.py          writes every project folder
 tests/                       all tests
+run-tests.sh                 runs everything
 ```
 
-The Lua files in `lua/` are the same code that is embedded in each project's
-`LuaScript` policies, so the unit tests and the deployed policy always run the
-same file.
+The YAML in each project folder is generated. Change `scripts/projects/<name>.py`
+or the Lua file, then run `python3 scripts/generate.py`. The Lua tests and the
+deployed policy always run the same file.
 
 ## Prerequisites
 
 * `apic` (the API Connect toolkit), for `apic lint`
+* `python3` with nothing extra
 * `node` 18 or later, then `cd tests && npm ci`
 * `lua` 5.1 or later, and ideally `luajit` (`brew install luajit`)
-* `curl`, `jq`, `bash` 3.2 or later and `python3`, for the live tests
-
-## Build
-
-Lint and build all six projects with the API Connect toolkit:
-
-```bash
-apic lint -l . -a
-apic build -l . -a -o nanogw-usecase-samples.zip
-```
-
-The archive holds one combined YAML document per project (`<project>.yaml` with
-every policy, plan and product resource) plus the OpenAPI documents under
-`resources/<project>/`. Build a single project the same way:
-
-```bash
-apic build -l . bank-payments -o bank-payments.zip
-```
-
-`apic projects:publish` accepts an archive that describes exactly one project,
-so to publish, stage one project at a time, or open the folder in API Studio
-and publish each product from there. See [Publish](#publish) below.
+* `curl`, `jq` and `bash` 3.2 or later, for the live tests
 
 ## Run the tests
 
-Offline, from the repo root:
+Offline only:
 
 ```bash
-apic lint -l . -a                 # if the toolkit is installed
-cd tests && npm ci
-node check-jsonata.js             # JSONata subset check, every project
-node jsonata-unit.js              # JSONata unit tests
-cd ..
-bash tests/run-lua.sh             # Lua unit tests (needs lua or luajit)
+NANOGW_OFFLINE_ONLY=1 ./run-tests.sh
 ```
 
-Live, against a published gateway:
+Everything, against a published gateway:
 
 ```bash
 export NANOGW_CLIENT_ID=...          # from an app subscribed to all six products
 export NANOGW_CLIENT_SECRET=...
 export NANOGW_DOMAIN=apps.example.com
-bash tests/ins-claims.sh
+./run-tests.sh
 ```
 
-One project's JSONata checks take a project name: `node check-jsonata.js ins-claims`.
+One project: `./run-tests.sh ins-claims`. One live script: `bash tests/ins-claims.sh`.
 
 | Variable | Meaning |
 |---|---|
@@ -169,7 +156,7 @@ guard to prove the header exists. The unit test documents that.
 ## What the live run settled
 
 The first live run answered every assumption this README used to list. The
-short version:
+short version, with the evidence in `VALIDATION.md`:
 
 * **Confirmed:** `Invoke` forwards the POST body; `$telemetry('client_id')`
   works in a `Cache` key and in a `RateLimitDef` `dynamicValue`; a header set by

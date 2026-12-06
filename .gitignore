@@ -7,5 +7,9 @@
 # node (tests)
 node_modules/
 
+# python (scripts)
+__pycache__/
+*.pyc
+
 # live-test scratch
 *.log
