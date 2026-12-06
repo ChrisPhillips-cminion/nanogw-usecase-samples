@@ -1,0 +1,14 @@
+kind: If
+apiVersion: api.ibm.com/v1
+metadata:
+  name: ins-claims-guard-claim-id
+  namespace: ins-claims
+  version: '1.0.0'
+  tags: []
+  labels:
+    gatewayTypes:
+      - nano
+spec:
+  condition: $substringBefore($pathParameter('claimId'), '-') != 'CLM'
+  execute:
+    - $ref: ins-claims:ins-claims-guard-claim-id-throw:1.0.0

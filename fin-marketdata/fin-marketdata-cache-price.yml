@@ -1,0 +1,24 @@
+kind: Cache
+apiVersion: api.ibm.com/v1
+metadata:
+  name: fin-marketdata-cache-price
+  namespace: fin-marketdata
+  version: '1.0.0'
+  tags: []
+  labels:
+    gatewayTypes:
+      - nano
+spec:
+  inputs:
+    - custom:
+        expression: $telemetry('client_id') & '|' & $pathParameter('symbol') & '|' & $header('request', 'X-Request-Weight')
+  outputs:
+    - messageBody:
+        name: response
+  expire:
+    static:
+      seconds: 5
+  execute:
+    - $ref: fin-marketdata:fin-marketdata-feed-allowance:1.0.0
+    - $ref: fin-marketdata:fin-marketdata-feed-try:1.0.0
+    - $ref: fin-marketdata:fin-marketdata-price-response:1.0.0

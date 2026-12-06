@@ -1,0 +1,22 @@
+kind: Invoke
+apiVersion: api.ibm.com/v1
+metadata:
+  name: ins-claims-invoke-lookup
+  namespace: ins-claims
+  version: '1.0.0'
+  tags: []
+  labels:
+    gatewayTypes:
+      - nano
+spec:
+  endpoint:
+    http:
+      statusException:
+        - pattern: '500'
+      target:
+        url: "'http://echo.pi-sample.svc.cluster.local/echo?claimId=' & $pathParameter('claimId')"
+        urlType: jsonata
+        timeout: 10
+        version: HTTP/1.1
+      verb: GET
+  output: lookup

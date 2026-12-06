@@ -1,0 +1,17 @@
+kind: Switch
+apiVersion: api.ibm.com/v1
+metadata:
+  name: fin-marketdata-switch-weight
+  namespace: fin-marketdata
+  version: '1.0.0'
+  tags: []
+  labels:
+    gatewayTypes:
+      - nano
+spec:
+  cases:
+    - condition: $queryParameter('request', 'depth') = 'full'
+      execute:
+        - $ref: fin-marketdata:fin-marketdata-set-weight-full:1.0.0
+  otherwise:
+    - $ref: fin-marketdata:fin-marketdata-set-weight-top:1.0.0

@@ -1,0 +1,19 @@
+kind: RateLimitDef
+apiVersion: api.ibm.com/v1
+metadata:
+  name: bank-payments-velocity-def
+  namespace: bank-payments
+  version: '1.0.0'
+  tags: []
+  labels:
+    gatewayTypes:
+      - nano
+spec:
+  max: 3
+  intervalLen: 1
+  intervalUnit: minute
+  extensions:
+    dp-nano-gateway:
+      apiVersion: api.ibm.com/v1
+      spec:
+        dynamicValue: $body('request').debtorIban

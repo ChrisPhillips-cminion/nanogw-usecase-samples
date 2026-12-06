@@ -1,0 +1,38 @@
+kind: OperationSwitch
+apiVersion: api.ibm.com/v1
+metadata:
+  name: ins-claims-operation-switch
+  namespace: ins-claims
+  version: '1.0.0'
+  tags: []
+  labels:
+    gatewayTypes:
+      - nano
+spec:
+  cases:
+    - conditions:
+        - verbPath:
+            path: /claims
+            verb: POST
+      execute:
+        - $ref: ins-claims:ins-claims-parse-request:1.0.0
+        - $ref: ins-claims:ins-claims-validate-request:1.0.0
+        - $ref: ins-claims:ins-claims-claim-checks:1.0.0
+        - $ref: ins-claims:ins-claims-guard-incident-invalid:1.0.0
+        - $ref: ins-claims:ins-claims-guard-incident-future:1.0.0
+        - $ref: ins-claims:ins-claims-guard-incident-late:1.0.0
+        - $ref: ins-claims:ins-claims-set-claim-ref:1.0.0
+        - $ref: ins-claims:ins-claims-duplicate-check:1.0.0
+        - $ref: ins-claims:ins-claims-remove-pii:1.0.0
+        - $ref: ins-claims:ins-claims-queue-switch:1.0.0
+        - $ref: ins-claims:ins-claims-assessor-try:1.0.0
+    - conditions:
+        - verbPath:
+            path: /claims/{claimId}
+            verb: GET
+      execute:
+        - $ref: ins-claims:ins-claims-sqli-uri:1.0.0
+        - $ref: ins-claims:ins-claims-guard-claim-id:1.0.0
+        - $ref: ins-claims:ins-claims-invoke-lookup:1.0.0
+        - $ref: ins-claims:ins-claims-parse-lookup:1.0.0
+        - $ref: ins-claims:ins-claims-lookup-response:1.0.0

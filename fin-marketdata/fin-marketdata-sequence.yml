@@ -1,0 +1,18 @@
+kind: FreeFlowPolicySequence
+apiVersion: api.ibm.com/v1
+metadata:
+  name: fin-marketdata-sequence
+  namespace: fin-marketdata
+  version: '1.0.0'
+  tags: []
+  labels:
+    gatewayTypes:
+      - nano
+spec:
+  main:
+    - $ref: fin-marketdata:fin-marketdata-extract-identity:1.0.0
+    - $ref: fin-marketdata:fin-marketdata-authenticate:1.0.0
+    - $ref: fin-marketdata:fin-marketdata-authorize:1.0.0
+    - $ref: fin-marketdata:fin-marketdata-operation-switch:1.0.0
+  monitoring:
+    $ref: fin-marketdata:fin-marketdata-telemetry:1.0.0

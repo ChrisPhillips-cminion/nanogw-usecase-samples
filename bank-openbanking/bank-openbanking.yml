@@ -1,0 +1,18 @@
+kind: API
+apiVersion: api.ibm.com/v1
+metadata:
+  name: bank-openbanking
+  namespace: bank-openbanking
+  version: '1.0.0'
+  tags: []
+  type: REST
+  description: "PSD2-style account information: consent checks, scanner blocking, unattended-call limit and caching."
+spec:
+  api-spec:
+    $path: ./bank-openbanking-spec.yml
+  policy-sequence:
+    - $ref: bank-openbanking:bank-openbanking-sequence:1.0.0
+  uriSchemes:
+    $ref: bank-openbanking:bank-openbanking-uri:1.0.0
+  cors:
+    $ref: bank-openbanking:bank-openbanking-cors:1.0.0

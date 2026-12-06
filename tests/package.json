@@ -1,0 +1,13 @@
+{
+  "name": "nanogw-usecase-sample-tests",
+  "private": true,
+  "description": "Offline checks for the Nano Gateway use-case samples: JSONata subset lint and expression unit tests.",
+  "scripts": {
+    "check": "node check-jsonata.js",
+    "unit": "node jsonata-unit.js"
+  },
+  "dependencies": {
+    "jsonata": "2.3.0",
+    "yaml": "2.9.1"
+  }
+}

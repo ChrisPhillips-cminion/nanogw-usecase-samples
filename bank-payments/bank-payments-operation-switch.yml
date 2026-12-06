@@ -1,0 +1,38 @@
+kind: OperationSwitch
+apiVersion: api.ibm.com/v1
+metadata:
+  name: bank-payments-operation-switch
+  namespace: bank-payments
+  version: '1.0.0'
+  tags: []
+  labels:
+    gatewayTypes:
+      - nano
+spec:
+  cases:
+    - conditions:
+        - verbPath:
+            path: /payments
+            verb: POST
+      execute:
+        - $ref: bank-payments:bank-payments-parse-request:1.0.0
+        - $ref: bank-payments:bank-payments-validate-request:1.0.0
+        - $ref: bank-payments:bank-payments-guard-idempotency-key:1.0.0
+        - $ref: bank-payments:bank-payments-guard-bearer:1.0.0
+        - $ref: bank-payments:bank-payments-payment-checks:1.0.0
+        - $ref: bank-payments:bank-payments-guard-debtor-iban:1.0.0
+        - $ref: bank-payments:bank-payments-guard-creditor-iban:1.0.0
+        - $ref: bank-payments:bank-payments-guard-same-account:1.0.0
+        - $ref: bank-payments:bank-payments-guard-amount-precision:1.0.0
+        - $ref: bank-payments:bank-payments-guard-approval:1.0.0
+        - $ref: bank-payments:bank-payments-idempotent-payment:1.0.0
+    - conditions:
+        - verbPath:
+            path: /payments/{paymentId}
+            verb: GET
+      execute:
+        - $ref: bank-payments:bank-payments-sqli-uri:1.0.0
+        - $ref: bank-payments:bank-payments-guard-payment-id:1.0.0
+        - $ref: bank-payments:bank-payments-invoke-status:1.0.0
+        - $ref: bank-payments:bank-payments-parse-status:1.0.0
+        - $ref: bank-payments:bank-payments-status-response:1.0.0

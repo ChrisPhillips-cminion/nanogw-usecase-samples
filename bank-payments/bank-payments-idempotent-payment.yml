@@ -1,0 +1,26 @@
+kind: Cache
+apiVersion: api.ibm.com/v1
+metadata:
+  name: bank-payments-idempotent-payment
+  namespace: bank-payments
+  version: '1.0.0'
+  tags: []
+  labels:
+    gatewayTypes:
+      - nano
+spec:
+  inputs:
+    - custom:
+        expression: "$telemetry('client_id') & '|' & $header('request', 'Idempotency-Key') & '|' & $body('request').debtorIban & '|' & $string($body('request').amount)"
+  outputs:
+    - messageBody:
+        name: response
+  expire:
+    static:
+      seconds: 120
+  execute:
+    - $ref: bank-payments:bank-payments-velocity-limit:1.0.0
+    - $ref: bank-payments:bank-payments-forward-bearer:1.0.0
+    - $ref: bank-payments:bank-payments-invoke-core:1.0.0
+    - $ref: bank-payments:bank-payments-parse-core:1.0.0
+    - $ref: bank-payments:bank-payments-receipt:1.0.0

@@ -1,0 +1,16 @@
+kind: Block
+apiVersion: api.ibm.com/v1
+metadata:
+  name: bank-openbanking-block-debug
+  namespace: bank-openbanking
+  version: '1.0.0'
+  tags: []
+  labels:
+    gatewayTypes:
+      - nano
+spec:
+  queryParam:
+    denyList:
+      - name: debug
+        value: 'true'
+      - name: admin

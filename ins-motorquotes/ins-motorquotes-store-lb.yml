@@ -1,0 +1,30 @@
+kind: LoadBalancer
+apiVersion: api.ibm.com/v1
+metadata:
+  name: ins-motorquotes-store-lb
+  namespace: ins-motorquotes
+  version: '1.0.0'
+  tags: []
+  labels:
+    gatewayTypes:
+      - nano
+spec:
+  input: request
+  output: core
+  roundRobinHttp:
+    verb: GET
+    endpoints:
+        - endpoint:
+            url: http://echo.pi-sample.svc.cluster.local/instance
+            urlType: plain
+            version: HTTP/1.1
+            timeout: 10
+            persistentConnections: true
+          suspendTimeout: 60
+        - endpoint:
+            url: http://echo2.pi-sample.svc.cluster.local/instance
+            urlType: plain
+            version: HTTP/1.1
+            timeout: 10
+            persistentConnections: true
+          suspendTimeout: 60

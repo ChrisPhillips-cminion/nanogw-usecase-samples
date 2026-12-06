@@ -1,0 +1,20 @@
+kind: Retry
+apiVersion: api.ibm.com/v1
+metadata:
+  name: ins-claims-assessor-retry
+  namespace: ins-claims
+  version: '1.0.0'
+  tags: []
+  labels:
+    gatewayTypes:
+      - nano
+spec:
+  delay: 200
+  maxRetries: 1
+  retryOn:
+    - InternalError
+    - ConnectionError
+    - TimeoutError
+    - CustomError
+  execute:
+    - $ref: ins-claims:ins-claims-assessor-switch:1.0.0

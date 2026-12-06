@@ -1,0 +1,29 @@
+kind: OperationSwitch
+apiVersion: api.ibm.com/v1
+metadata:
+  name: fin-marketdata-operation-switch
+  namespace: fin-marketdata
+  version: '1.0.0'
+  tags: []
+  labels:
+    gatewayTypes:
+      - nano
+spec:
+  cases:
+    - conditions:
+        - verbPath:
+            path: /prices/{symbol}
+            verb: GET
+      execute:
+        - $ref: fin-marketdata:fin-marketdata-validate-query:1.0.0
+        - $ref: fin-marketdata:fin-marketdata-guard-symbol:1.0.0
+        - $ref: fin-marketdata:fin-marketdata-switch-weight:1.0.0
+        - $ref: fin-marketdata:fin-marketdata-cache-price:1.0.0
+    - conditions:
+        - verbPath:
+            path: /fx/convert
+            verb: POST
+      execute:
+        - $ref: fin-marketdata:fin-marketdata-parse-request:1.0.0
+        - $ref: fin-marketdata:fin-marketdata-validate-request:1.0.0
+        - $ref: fin-marketdata:fin-marketdata-cache-conversion:1.0.0

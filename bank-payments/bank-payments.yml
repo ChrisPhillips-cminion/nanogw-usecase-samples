@@ -1,0 +1,18 @@
+kind: API
+apiVersion: api.ibm.com/v1
+metadata:
+  name: bank-payments
+  namespace: bank-payments
+  version: '1.0.0'
+  tags: []
+  type: REST
+  description: "Idempotent payment initiation: validation, IBAN checks, approval limit, velocity limit and token forwarding."
+spec:
+  api-spec:
+    $path: ./bank-payments-spec.yml
+  policy-sequence:
+    - $ref: bank-payments:bank-payments-sequence:1.0.0
+  uriSchemes:
+    $ref: bank-payments:bank-payments-uri:1.0.0
+  cors:
+    $ref: bank-payments:bank-payments-cors:1.0.0

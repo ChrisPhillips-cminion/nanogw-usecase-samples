@@ -1,0 +1,18 @@
+kind: CountLimitDef
+apiVersion: api.ibm.com/v1
+metadata:
+  name: ins-claims-duplicate-check-def
+  namespace: ins-claims
+  version: '1.0.0'
+  tags: []
+  labels:
+    gatewayTypes:
+      - nano
+spec:
+  max: 1
+  autoDecrement: false
+  extensions:
+    dp-nano-gateway:
+      apiVersion: api.ibm.com/v1
+      spec:
+        dynamicValue: $body('request').policyNumber & '|' & $body('request').incident.date & '|' & $body('request').incident.type

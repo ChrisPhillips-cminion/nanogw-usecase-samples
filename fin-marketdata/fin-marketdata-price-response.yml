@@ -1,0 +1,21 @@
+kind: Set
+apiVersion: api.ibm.com/v1
+metadata:
+  name: fin-marketdata-price-response
+  namespace: fin-marketdata
+  version: '1.0.0'
+  tags: []
+  labels:
+    gatewayTypes:
+      - nano
+spec:
+  valueType: jsonata
+  messageBody:
+    messageName: response
+    value: |
+      {
+        "symbol": $pathParameter('symbol'),
+        "weight": $number($header('request', 'X-Request-Weight')),
+        "feed": $variable('feed'),
+        "snapshotId": $gtid()
+      }

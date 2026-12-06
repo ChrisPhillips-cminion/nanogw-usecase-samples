@@ -1,0 +1,21 @@
+kind: Switch
+apiVersion: api.ibm.com/v1
+metadata:
+  name: ins-claims-queue-switch
+  namespace: ins-claims
+  version: '1.0.0'
+  tags: []
+  labels:
+    gatewayTypes:
+      - nano
+spec:
+  cases:
+    - condition: $body('request').incident.type = 'motor'
+      execute:
+        - $ref: ins-claims:ins-claims-set-queue-motor:1.0.0
+    - condition: $body('request').incident.type = 'property'
+      execute:
+        - $ref: ins-claims:ins-claims-set-queue-property:1.0.0
+    - condition: $body('request').incident.type = 'travel'
+      execute:
+        - $ref: ins-claims:ins-claims-set-queue-travel:1.0.0

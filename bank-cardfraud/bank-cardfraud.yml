@@ -1,0 +1,18 @@
+kind: API
+apiVersion: api.ibm.com/v1
+metadata:
+  name: bank-cardfraud
+  namespace: bank-cardfraud
+  version: '1.0.0'
+  tags: []
+  type: REST
+  description: "Card authorisation: Luhn and expiry checks, risk scoring, weighted rate limit, redaction, retry and stand-in approval."
+spec:
+  api-spec:
+    $path: ./bank-cardfraud-spec.yml
+  policy-sequence:
+    - $ref: bank-cardfraud:bank-cardfraud-sequence:1.0.0
+  uriSchemes:
+    $ref: bank-cardfraud:bank-cardfraud-uri:1.0.0
+  cors:
+    $ref: bank-cardfraud:bank-cardfraud-cors:1.0.0

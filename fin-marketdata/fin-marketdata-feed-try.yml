@@ -1,0 +1,21 @@
+kind: Try
+apiVersion: api.ibm.com/v1
+metadata:
+  name: fin-marketdata-feed-try
+  namespace: fin-marketdata
+  version: '1.0.0'
+  tags: []
+  labels:
+    gatewayTypes:
+      - nano
+spec:
+  execute:
+    - $ref: fin-marketdata:fin-marketdata-feed-failover:1.0.0
+  catch:
+    - errors:
+        - InternalError
+        - ConnectionError
+        - TimeoutError
+        - CustomError
+      execute:
+        - $ref: fin-marketdata:fin-marketdata-throw-feeds-down:1.0.0

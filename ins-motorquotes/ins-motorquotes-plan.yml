@@ -1,0 +1,12 @@
+kind: Plan
+apiVersion: api.ibm.com/v1
+metadata:
+  name: ins-motorquotes-plan
+  namespace: ins-motorquotes
+  version: '1.0.0'
+  tags: []
+  description: Default plan for ins-motorquotes; unlimited quota. Limits live in the assembly.
+spec:
+  qos:
+    withQuota:
+      unlimited: {}

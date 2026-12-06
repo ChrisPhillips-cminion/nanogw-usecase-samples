@@ -1,0 +1,14 @@
+kind: If
+apiVersion: api.ibm.com/v1
+metadata:
+  name: bank-payments-guard-bearer
+  namespace: bank-payments
+  version: '1.0.0'
+  tags: []
+  labels:
+    gatewayTypes:
+      - nano
+spec:
+  condition: $not($exists($header('request', 'Authorization')))
+  execute:
+    - $ref: bank-payments:bank-payments-guard-bearer-throw:1.0.0

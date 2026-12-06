@@ -1,0 +1,28 @@
+kind: Product
+apiVersion: api.ibm.com/v1
+metadata:
+  name: ins-motorquotes-product
+  namespace: ins-motorquotes
+  version: '1.0.0'
+  tags: []
+  description: "Motor insurance quoting: appetite rules, premium rating, quote cache, load-balanced quote store and a plain-text policy schedule."
+spec:
+  apis:
+    - $ref: ins-motorquotes:ins-motorquotes:1.0.0
+  plans:
+    - $ref: ins-motorquotes:ins-motorquotes-plan:1.0.0
+  extensions:
+    portal-config:
+      apiVersion: api.ibm.com/v1
+      spec:
+        visibility:
+          view:
+            type: public
+            orgs: []
+            enabled: true
+            tags: []
+          subscribe:
+            type: authenticated
+            orgs: []
+            enabled: true
+            tags: []

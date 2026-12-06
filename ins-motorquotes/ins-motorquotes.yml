@@ -1,0 +1,18 @@
+kind: API
+apiVersion: api.ibm.com/v1
+metadata:
+  name: ins-motorquotes
+  namespace: ins-motorquotes
+  version: '1.0.0'
+  tags: []
+  type: REST
+  description: "Motor insurance quoting: appetite rules, premium rating, quote cache, load-balanced quote store and a plain-text policy schedule."
+spec:
+  api-spec:
+    $path: ./ins-motorquotes-spec.yml
+  policy-sequence:
+    - $ref: ins-motorquotes:ins-motorquotes-sequence:1.0.0
+  uriSchemes:
+    $ref: ins-motorquotes:ins-motorquotes-uri:1.0.0
+  cors:
+    $ref: ins-motorquotes:ins-motorquotes-cors:1.0.0

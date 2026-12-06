@@ -1,0 +1,28 @@
+kind: Product
+apiVersion: api.ibm.com/v1
+metadata:
+  name: bank-cardfraud-product
+  namespace: bank-cardfraud
+  version: '1.0.0'
+  tags: []
+  description: "Card authorisation: Luhn and expiry checks, risk scoring, weighted rate limit, redaction, retry and stand-in approval."
+spec:
+  apis:
+    - $ref: bank-cardfraud:bank-cardfraud:1.0.0
+  plans:
+    - $ref: bank-cardfraud:bank-cardfraud-plan:1.0.0
+  extensions:
+    portal-config:
+      apiVersion: api.ibm.com/v1
+      spec:
+        visibility:
+          view:
+            type: public
+            orgs: []
+            enabled: true
+            tags: []
+          subscribe:
+            type: authenticated
+            orgs: []
+            enabled: true
+            tags: []

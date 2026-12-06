@@ -1,0 +1,14 @@
+kind: If
+apiVersion: api.ibm.com/v1
+metadata:
+  name: bank-payments-guard-same-account
+  namespace: bank-payments
+  version: '1.0.0'
+  tags: []
+  labels:
+    gatewayTypes:
+      - nano
+spec:
+  condition: $header('request', 'X-Same-Account') = 'true'
+  execute:
+    - $ref: bank-payments:bank-payments-guard-same-account-throw:1.0.0

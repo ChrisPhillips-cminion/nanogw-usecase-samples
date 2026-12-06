@@ -1,0 +1,14 @@
+kind: If
+apiVersion: api.ibm.com/v1
+metadata:
+  name: ins-claims-guard-incident-future
+  namespace: ins-claims
+  version: '1.0.0'
+  tags: []
+  labels:
+    gatewayTypes:
+      - nano
+spec:
+  condition: $header('request', 'X-Incident-Status') = 'future'
+  execute:
+    - $ref: ins-claims:ins-claims-guard-incident-future-throw:1.0.0

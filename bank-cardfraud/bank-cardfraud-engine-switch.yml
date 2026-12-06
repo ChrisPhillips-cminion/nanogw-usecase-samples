@@ -1,0 +1,20 @@
+kind: Switch
+apiVersion: api.ibm.com/v1
+metadata:
+  name: bank-cardfraud-engine-switch
+  namespace: bank-cardfraud
+  version: '1.0.0'
+  tags: []
+  labels:
+    gatewayTypes:
+      - nano
+spec:
+  cases:
+    - condition: $header('request', 'X-Test-Engine') = 'flaky'
+      execute:
+        - $ref: bank-cardfraud:bank-cardfraud-engine-flaky:1.0.0
+    - condition: $header('request', 'X-Test-Engine') = 'down'
+      execute:
+        - $ref: bank-cardfraud:bank-cardfraud-engine-down:1.0.0
+  otherwise:
+    - $ref: bank-cardfraud:bank-cardfraud-engine-live:1.0.0

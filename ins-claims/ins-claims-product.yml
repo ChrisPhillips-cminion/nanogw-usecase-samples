@@ -1,0 +1,28 @@
+kind: Product
+apiVersion: api.ibm.com/v1
+metadata:
+  name: ins-claims-product
+  namespace: ins-claims
+  version: '1.0.0'
+  tags: []
+  description: "First notice of loss: date window, triage, duplicate detection, PII removal, queue routing and a queued fallback."
+spec:
+  apis:
+    - $ref: ins-claims:ins-claims:1.0.0
+  plans:
+    - $ref: ins-claims:ins-claims-plan:1.0.0
+  extensions:
+    portal-config:
+      apiVersion: api.ibm.com/v1
+      spec:
+        visibility:
+          view:
+            type: public
+            orgs: []
+            enabled: true
+            tags: []
+          subscribe:
+            type: authenticated
+            orgs: []
+            enabled: true
+            tags: []

@@ -1,0 +1,17 @@
+kind: Block
+apiVersion: api.ibm.com/v1
+metadata:
+  name: bank-openbanking-block-scanners
+  namespace: bank-openbanking
+  version: '1.0.0'
+  tags: []
+  labels:
+    gatewayTypes:
+      - nano
+spec:
+  header:
+    denyList:
+      - name: User-Agent
+        value: sqlmap/1.7.2
+      - name: User-Agent
+        value: Nikto/2.1.6

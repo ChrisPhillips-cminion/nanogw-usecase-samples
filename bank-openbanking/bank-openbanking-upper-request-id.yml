@@ -1,0 +1,17 @@
+kind: Transform
+apiVersion: api.ibm.com/v1
+metadata:
+  name: bank-openbanking-upper-request-id
+  namespace: bank-openbanking
+  version: '1.0.0'
+  tags: []
+  labels:
+    gatewayTypes:
+      - nano
+spec:
+  messageHeader:
+    messageName: request
+    jsonataTransforms:
+    - headerNames:
+        - X-Request-Id
+      transform: $uppercase($header('request', 'X-Request-Id'))

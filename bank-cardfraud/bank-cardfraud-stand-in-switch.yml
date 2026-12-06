@@ -1,0 +1,17 @@
+kind: Switch
+apiVersion: api.ibm.com/v1
+metadata:
+  name: bank-cardfraud-stand-in-switch
+  namespace: bank-cardfraud
+  version: '1.0.0'
+  tags: []
+  labels:
+    gatewayTypes:
+      - nano
+spec:
+  cases:
+    - condition: $body('request').amount <= 30
+      execute:
+        - $ref: bank-cardfraud:bank-cardfraud-stand-in-response:1.0.0
+  otherwise:
+    - $ref: bank-cardfraud:bank-cardfraud-throw-unavailable:1.0.0

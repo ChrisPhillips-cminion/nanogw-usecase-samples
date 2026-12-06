@@ -1,0 +1,23 @@
+kind: Try
+apiVersion: api.ibm.com/v1
+metadata:
+  name: ins-claims-assessor-try
+  namespace: ins-claims
+  version: '1.0.0'
+  tags: []
+  labels:
+    gatewayTypes:
+      - nano
+spec:
+  execute:
+    - $ref: ins-claims:ins-claims-assessor-retry:1.0.0
+    - $ref: ins-claims:ins-claims-parse-assessor:1.0.0
+    - $ref: ins-claims:ins-claims-receipt:1.0.0
+  catch:
+    - errors:
+        - InternalError
+        - ConnectionError
+        - TimeoutError
+        - CustomError
+      execute:
+        - $ref: ins-claims:ins-claims-queued:1.0.0

@@ -1,0 +1,17 @@
+kind: RateLimit
+apiVersion: api.ibm.com/v1
+metadata:
+  name: fin-marketdata-feed-allowance
+  namespace: fin-marketdata
+  version: '1.0.0'
+  tags: []
+  labels:
+    gatewayTypes:
+      - nano
+spec:
+  limits:
+    - limitDef:
+        name: feed-calls
+        operation: consume
+        definition:
+          $ref: fin-marketdata:fin-marketdata-feed-allowance-def:1.0.0

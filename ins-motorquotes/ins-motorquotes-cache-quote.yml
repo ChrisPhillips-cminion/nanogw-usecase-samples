@@ -1,0 +1,24 @@
+kind: Cache
+apiVersion: api.ibm.com/v1
+metadata:
+  name: ins-motorquotes-cache-quote
+  namespace: ins-motorquotes
+  version: '1.0.0'
+  tags: []
+  labels:
+    gatewayTypes:
+      - nano
+spec:
+  inputs:
+    - custom:
+        expression: $telemetry('client_id') & '|' & $body('request').driver.dateOfBirth & '|' & $string($body('request').driver.licenceYears) & '|' & $string($body('request').driver.convictions) & '|' & $string($body('request').driver.claimsLast5Years) & '|' & $body('request').vehicle.registration & '|' & $string($body('request').vehicle.year) & '|' & $string($body('request').vehicle.value) & '|' & $body('request').cover & '|' & $string($body('request').voluntaryExcess)
+  outputs:
+    - messageBody:
+        name: response
+  expire:
+    static:
+      seconds: 60
+  execute:
+    - $ref: ins-motorquotes:ins-motorquotes-rating:1.0.0
+    - $ref: ins-motorquotes:ins-motorquotes-store-try:1.0.0
+    - $ref: ins-motorquotes:ins-motorquotes-quote-response:1.0.0

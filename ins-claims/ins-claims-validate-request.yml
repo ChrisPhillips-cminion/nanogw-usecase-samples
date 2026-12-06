@@ -1,0 +1,16 @@
+kind: ValidateAPISpecification
+apiVersion: api.ibm.com/v1
+metadata:
+  name: ins-claims-validate-request
+  namespace: ins-claims
+  version: '1.0.0'
+  tags: []
+  labels:
+    gatewayTypes:
+      - nano
+spec:
+  input: request
+  validate:
+    request:
+      schema:
+        validate: true

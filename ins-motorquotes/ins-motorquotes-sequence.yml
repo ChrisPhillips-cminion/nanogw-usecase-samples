@@ -1,0 +1,18 @@
+kind: FreeFlowPolicySequence
+apiVersion: api.ibm.com/v1
+metadata:
+  name: ins-motorquotes-sequence
+  namespace: ins-motorquotes
+  version: '1.0.0'
+  tags: []
+  labels:
+    gatewayTypes:
+      - nano
+spec:
+  main:
+    - $ref: ins-motorquotes:ins-motorquotes-extract-identity:1.0.0
+    - $ref: ins-motorquotes:ins-motorquotes-authenticate:1.0.0
+    - $ref: ins-motorquotes:ins-motorquotes-authorize:1.0.0
+    - $ref: ins-motorquotes:ins-motorquotes-operation-switch:1.0.0
+  monitoring:
+    $ref: ins-motorquotes:ins-motorquotes-telemetry:1.0.0

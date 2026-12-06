@@ -1,0 +1,20 @@
+kind: RateLimitDef
+apiVersion: api.ibm.com/v1
+metadata:
+  name: fin-marketdata-feed-allowance-def
+  namespace: fin-marketdata
+  version: '1.0.0'
+  tags: []
+  labels:
+    gatewayTypes:
+      - nano
+spec:
+  max: 5
+  intervalLen: 1
+  intervalUnit: minute
+  extensions:
+    dp-nano-gateway:
+      apiVersion: api.ibm.com/v1
+      spec:
+        weightExpr: $number($header('request', 'X-Request-Weight'))
+        dynamicValue: $telemetry('client_id') & '|' & $pathParameter('symbol')

@@ -1,0 +1,28 @@
+kind: Product
+apiVersion: api.ibm.com/v1
+metadata:
+  name: bank-openbanking-product
+  namespace: bank-openbanking
+  version: '1.0.0'
+  tags: []
+  description: "PSD2-style account information: consent checks, scanner blocking, unattended-call limit and caching."
+spec:
+  apis:
+    - $ref: bank-openbanking:bank-openbanking:1.0.0
+  plans:
+    - $ref: bank-openbanking:bank-openbanking-plan:1.0.0
+  extensions:
+    portal-config:
+      apiVersion: api.ibm.com/v1
+      spec:
+        visibility:
+          view:
+            type: public
+            orgs: []
+            enabled: true
+            tags: []
+          subscribe:
+            type: authenticated
+            orgs: []
+            enabled: true
+            tags: []

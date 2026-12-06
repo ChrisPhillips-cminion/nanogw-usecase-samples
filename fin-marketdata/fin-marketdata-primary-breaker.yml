@@ -1,0 +1,21 @@
+kind: EnforceCircuitBreaker
+apiVersion: api.ibm.com/v1
+metadata:
+  name: fin-marketdata-primary-breaker
+  namespace: fin-marketdata
+  version: '1.0.0'
+  tags: []
+  labels:
+    gatewayTypes:
+      - nano
+spec:
+  preventHalfOpen: true
+  recoveryDuration: 10
+  breakConditions:
+    reportedFailures:
+      failureCount: 3
+      failureDuration: 30
+  execute:
+    - $ref: fin-marketdata:fin-marketdata-primary-switch:1.0.0
+  fallbackExecute:
+    - $ref: fin-marketdata:fin-marketdata-throw-circuit-open:1.0.0

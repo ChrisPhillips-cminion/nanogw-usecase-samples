@@ -1,0 +1,19 @@
+kind: RateLimitDef
+apiVersion: api.ibm.com/v1
+metadata:
+  name: bank-openbanking-unattended-limit-def
+  namespace: bank-openbanking
+  version: '1.0.0'
+  tags: []
+  labels:
+    gatewayTypes:
+      - nano
+spec:
+  max: 4
+  intervalLen: 1
+  intervalUnit: day
+  extensions:
+    dp-nano-gateway:
+      apiVersion: api.ibm.com/v1
+      spec:
+        dynamicValue: $pathParameter('accountId')

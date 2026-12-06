@@ -1,0 +1,28 @@
+kind: Set
+apiVersion: api.ibm.com/v1
+metadata:
+  name: ins-claims-receipt
+  namespace: ins-claims
+  version: '1.0.0'
+  tags: []
+  labels:
+    gatewayTypes:
+      - nano
+spec:
+  valueType: jsonata
+  messageBody:
+    messageName: response
+    value: |
+      {
+        "claimRef": $header('request', 'X-Claim-Ref'),
+        "status": 'RECEIVED',
+        "triage": $header('request', 'X-Triage'),
+        "injury": $header('request', 'X-Injury') = 'true',
+        "claimantName": $body('core').body.claimant.name,
+        "assessor": {
+          "queue": $body('core').query.queue,
+          "path": $body('core').path,
+          "receivedNationalId": $exists($body('core').body.claimant.nationalId),
+          "receivedDateOfBirth": $exists($body('core').body.claimant.dateOfBirth)
+        }
+      }

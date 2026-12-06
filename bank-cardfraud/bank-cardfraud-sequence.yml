@@ -1,0 +1,18 @@
+kind: FreeFlowPolicySequence
+apiVersion: api.ibm.com/v1
+metadata:
+  name: bank-cardfraud-sequence
+  namespace: bank-cardfraud
+  version: '1.0.0'
+  tags: []
+  labels:
+    gatewayTypes:
+      - nano
+spec:
+  main:
+    - $ref: bank-cardfraud:bank-cardfraud-extract-identity:1.0.0
+    - $ref: bank-cardfraud:bank-cardfraud-authenticate:1.0.0
+    - $ref: bank-cardfraud:bank-cardfraud-authorize:1.0.0
+    - $ref: bank-cardfraud:bank-cardfraud-operation-switch:1.0.0
+  monitoring:
+    $ref: bank-cardfraud:bank-cardfraud-telemetry:1.0.0

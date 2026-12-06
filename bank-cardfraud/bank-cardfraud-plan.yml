@@ -1,0 +1,12 @@
+kind: Plan
+apiVersion: api.ibm.com/v1
+metadata:
+  name: bank-cardfraud-plan
+  namespace: bank-cardfraud
+  version: '1.0.0'
+  tags: []
+  description: Default plan for bank-cardfraud; unlimited quota. Limits live in the assembly.
+spec:
+  qos:
+    withQuota:
+      unlimited: {}

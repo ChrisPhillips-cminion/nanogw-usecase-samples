@@ -1,0 +1,12 @@
+kind: Plan
+apiVersion: api.ibm.com/v1
+metadata:
+  name: bank-openbanking-plan
+  namespace: bank-openbanking
+  version: '1.0.0'
+  tags: []
+  description: Default plan for bank-openbanking; unlimited quota. Limits live in the assembly.
+spec:
+  qos:
+    withQuota:
+      unlimited: {}

@@ -1,0 +1,18 @@
+kind: Remove
+apiVersion: api.ibm.com/v1
+metadata:
+  name: ins-claims-remove-pii
+  namespace: ins-claims
+  version: '1.0.0'
+  tags: []
+  labels:
+    gatewayTypes:
+      - nano
+spec:
+  message:
+    messageName: request
+    body:
+      captures:
+        jsonata:
+          - $.claimant.nationalId
+          - $.claimant.dateOfBirth

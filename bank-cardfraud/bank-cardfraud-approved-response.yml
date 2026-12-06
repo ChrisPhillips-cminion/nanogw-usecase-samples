@@ -1,0 +1,34 @@
+kind: Set
+apiVersion: api.ibm.com/v1
+metadata:
+  name: bank-cardfraud-approved-response
+  namespace: bank-cardfraud
+  version: '1.0.0'
+  tags: []
+  labels:
+    gatewayTypes:
+      - nano
+spec:
+  valueType: jsonata
+  messageBody:
+    messageName: response
+    value: |
+      {
+        "authorisationId": $gtid(),
+        "decision": 'APPROVED',
+        "mode": 'ONLINE',
+        "amount": $body('request').amount,
+        "currency": $body('request').currency,
+        "riskBand": $header('request', 'X-Risk-Band'),
+        "riskScore": $number($header('request', 'X-Risk-Score')),
+        "card": {
+          "bin": $header('request', 'X-Pan-Bin'),
+          "last4": $header('request', 'X-Pan-Last4')
+        },
+        "upstream": {
+          "path": $body('core').path,
+          "panSeen": $body('core').body.card.pan,
+          "cvvSeen": $exists($body('core').body.card.cvv),
+          "engineCall": $body('core').call
+        }
+      }

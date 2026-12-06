@@ -1,0 +1,18 @@
+kind: Telemetry
+apiVersion: api.ibm.com/v1
+metadata:
+  name: ins-claims-telemetry
+  namespace: ins-claims
+  version: '1.0.0'
+  tags: []
+  labels:
+    gatewayTypes:
+      - nano
+spec:
+  verbosity:
+    - level: detailed
+      onSuccessTrimTo: detailed
+      inboundLevel: detailed
+      outboundLevel: detailed
+      operations:
+        - method: GET

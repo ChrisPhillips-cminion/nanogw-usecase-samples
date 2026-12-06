@@ -1,0 +1,24 @@
+kind: Cache
+apiVersion: api.ibm.com/v1
+metadata:
+  name: fin-marketdata-cache-conversion
+  namespace: fin-marketdata
+  version: '1.0.0'
+  tags: []
+  labels:
+    gatewayTypes:
+      - nano
+spec:
+  inputs:
+    - custom:
+        expression: $telemetry('client_id') & '|' & $body('request').from & '|' & $body('request').to & '|' & $string($body('request').amount)
+  outputs:
+    - messageBody:
+        name: response
+  expire:
+    static:
+      seconds: 30
+  execute:
+    - $ref: fin-marketdata:fin-marketdata-fx-convert:1.0.0
+    - $ref: fin-marketdata:fin-marketdata-guard-currency:1.0.0
+    - $ref: fin-marketdata:fin-marketdata-conversion-response:1.0.0

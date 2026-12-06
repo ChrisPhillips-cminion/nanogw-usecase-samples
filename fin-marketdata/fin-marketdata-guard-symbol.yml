@@ -1,0 +1,14 @@
+kind: If
+apiVersion: api.ibm.com/v1
+metadata:
+  name: fin-marketdata-guard-symbol
+  namespace: fin-marketdata
+  version: '1.0.0'
+  tags: []
+  labels:
+    gatewayTypes:
+      - nano
+spec:
+  condition: $length($pathParameter('symbol')) > 5 or $uppercase($pathParameter('symbol')) != $pathParameter('symbol')
+  execute:
+    - $ref: fin-marketdata:fin-marketdata-guard-symbol-throw:1.0.0

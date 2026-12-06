@@ -1,0 +1,14 @@
+kind: If
+apiVersion: api.ibm.com/v1
+metadata:
+  name: bank-payments-guard-creditor-iban
+  namespace: bank-payments
+  version: '1.0.0'
+  tags: []
+  labels:
+    gatewayTypes:
+      - nano
+spec:
+  condition: $not($header('request', 'X-Creditor-Iban-Valid') = 'true')
+  execute:
+    - $ref: bank-payments:bank-payments-guard-creditor-iban-throw:1.0.0

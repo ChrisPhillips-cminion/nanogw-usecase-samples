@@ -1,0 +1,14 @@
+kind: If
+apiVersion: api.ibm.com/v1
+metadata:
+  name: bank-openbanking-guard-date-order
+  namespace: bank-openbanking
+  version: '1.0.0'
+  tags: []
+  labels:
+    gatewayTypes:
+      - nano
+spec:
+  condition: $exists($queryParameter('request', 'toDate')) and $queryParameter('request', 'toDate') < $queryParameter('request', 'fromDate')
+  execute:
+    - $ref: bank-openbanking:bank-openbanking-guard-date-order-throw:1.0.0

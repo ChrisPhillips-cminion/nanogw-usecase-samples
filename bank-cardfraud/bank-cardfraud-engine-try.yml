@@ -1,0 +1,23 @@
+kind: Try
+apiVersion: api.ibm.com/v1
+metadata:
+  name: bank-cardfraud-engine-try
+  namespace: bank-cardfraud
+  version: '1.0.0'
+  tags: []
+  labels:
+    gatewayTypes:
+      - nano
+spec:
+  execute:
+    - $ref: bank-cardfraud:bank-cardfraud-engine-retry:1.0.0
+    - $ref: bank-cardfraud:bank-cardfraud-parse-engine:1.0.0
+    - $ref: bank-cardfraud:bank-cardfraud-approved-response:1.0.0
+  catch:
+    - errors:
+        - InternalError
+        - ConnectionError
+        - TimeoutError
+        - CustomError
+      execute:
+        - $ref: bank-cardfraud:bank-cardfraud-stand-in-switch:1.0.0

@@ -1,0 +1,20 @@
+kind: Set
+apiVersion: api.ibm.com/v1
+metadata:
+  name: ins-claims-lookup-response
+  namespace: ins-claims
+  version: '1.0.0'
+  tags: []
+  labels:
+    gatewayTypes:
+      - nano
+spec:
+  valueType: jsonata
+  messageBody:
+    messageName: response
+    value: |
+      {
+        "claimId": $body('lookup').query.claimId,
+        "status": 'UNDER_ASSESSMENT',
+        "source": 'claims-system-sample'
+      }

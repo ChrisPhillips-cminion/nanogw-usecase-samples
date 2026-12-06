@@ -1,0 +1,26 @@
+kind: Set
+apiVersion: api.ibm.com/v1
+metadata:
+  name: bank-openbanking-transactions-response
+  namespace: bank-openbanking
+  version: '1.0.0'
+  tags: []
+  labels:
+    gatewayTypes:
+      - nano
+spec:
+  valueType: jsonata
+  messageBody:
+    messageName: response
+    value: |
+      {
+        "accountId": $pathParameter('accountId'),
+        "fromDate": $queryParameter('request', 'fromDate'),
+        "toDate": $queryParameter('request', 'toDate'),
+        "limit": $number($body('core').query.limit),
+        "upstream": {
+          "path": $body('core').path,
+          "accountId": $body('core').query.accountId,
+          "bearerForwarded": $body('core').headers.authorization = $header('request', 'Authorization')
+        }
+      }

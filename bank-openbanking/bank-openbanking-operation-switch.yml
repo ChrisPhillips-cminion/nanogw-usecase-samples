@@ -1,0 +1,55 @@
+kind: OperationSwitch
+apiVersion: api.ibm.com/v1
+metadata:
+  name: bank-openbanking-operation-switch
+  namespace: bank-openbanking
+  version: '1.0.0'
+  tags: []
+  labels:
+    gatewayTypes:
+      - nano
+spec:
+  cases:
+    - conditions:
+        - verbPath:
+            path: /consents
+            verb: POST
+      execute:
+        - $ref: bank-openbanking:bank-openbanking-parse-request:1.0.0
+        - $ref: bank-openbanking:bank-openbanking-validate-request:1.0.0
+        - $ref: bank-openbanking:bank-openbanking-consent-checks:1.0.0
+        - $ref: bank-openbanking:bank-openbanking-guard-expiry-invalid:1.0.0
+        - $ref: bank-openbanking:bank-openbanking-guard-expiry-past:1.0.0
+        - $ref: bank-openbanking:bank-openbanking-guard-expiry-too-far:1.0.0
+        - $ref: bank-openbanking:bank-openbanking-consent-response:1.0.0
+    - conditions:
+        - verbPath:
+            path: /accounts/{accountId}/balances
+            verb: GET
+      execute:
+        - $ref: bank-openbanking:bank-openbanking-block-scanners:1.0.0
+        - $ref: bank-openbanking:bank-openbanking-block-debug:1.0.0
+        - $ref: bank-openbanking:bank-openbanking-sqli-uri:1.0.0
+        - $ref: bank-openbanking:bank-openbanking-guard-bearer:1.0.0
+        - $ref: bank-openbanking:bank-openbanking-guard-consent-id:1.0.0
+        - $ref: bank-openbanking:bank-openbanking-guard-scope-present:1.0.0
+        - $ref: bank-openbanking:bank-openbanking-guard-scope-balances:1.0.0
+        - $ref: bank-openbanking:bank-openbanking-upper-request-id:1.0.0
+        - $ref: bank-openbanking:bank-openbanking-if-unattended:1.0.0
+        - $ref: bank-openbanking:bank-openbanking-cache-balances:1.0.0
+    - conditions:
+        - verbPath:
+            path: /accounts/{accountId}/transactions
+            verb: GET
+      execute:
+        - $ref: bank-openbanking:bank-openbanking-validate-query:1.0.0
+        - $ref: bank-openbanking:bank-openbanking-guard-bearer:1.0.0
+        - $ref: bank-openbanking:bank-openbanking-guard-date-order:1.0.0
+        - $ref: bank-openbanking:bank-openbanking-guard-consent-id:1.0.0
+        - $ref: bank-openbanking:bank-openbanking-guard-scope-present:1.0.0
+        - $ref: bank-openbanking:bank-openbanking-guard-scope-transactions:1.0.0
+        - $ref: bank-openbanking:bank-openbanking-switch-limit:1.0.0
+        - $ref: bank-openbanking:bank-openbanking-forward-bearer:1.0.0
+        - $ref: bank-openbanking:bank-openbanking-invoke-transactions:1.0.0
+        - $ref: bank-openbanking:bank-openbanking-parse-transactions:1.0.0
+        - $ref: bank-openbanking:bank-openbanking-transactions-response:1.0.0

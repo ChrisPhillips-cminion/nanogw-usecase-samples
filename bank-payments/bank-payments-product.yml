@@ -1,0 +1,28 @@
+kind: Product
+apiVersion: api.ibm.com/v1
+metadata:
+  name: bank-payments-product
+  namespace: bank-payments
+  version: '1.0.0'
+  tags: []
+  description: "Idempotent payment initiation: validation, IBAN checks, approval limit, velocity limit and token forwarding."
+spec:
+  apis:
+    - $ref: bank-payments:bank-payments:1.0.0
+  plans:
+    - $ref: bank-payments:bank-payments-plan:1.0.0
+  extensions:
+    portal-config:
+      apiVersion: api.ibm.com/v1
+      spec:
+        visibility:
+          view:
+            type: public
+            orgs: []
+            enabled: true
+            tags: []
+          subscribe:
+            type: authenticated
+            orgs: []
+            enabled: true
+            tags: []

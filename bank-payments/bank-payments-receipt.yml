@@ -1,0 +1,31 @@
+kind: Set
+apiVersion: api.ibm.com/v1
+metadata:
+  name: bank-payments-receipt
+  namespace: bank-payments
+  version: '1.0.0'
+  tags: []
+  labels:
+    gatewayTypes:
+      - nano
+spec:
+  valueType: jsonata
+  messageBody:
+    messageName: response
+    value: |
+      {
+        "paymentId": $gtid(),
+        "status": 'ACCEPTED',
+        "amount": $body('core').body.amount,
+        "currency": $body('core').body.currency,
+        "reference": $body('core').body.reference,
+        "debtorAccount": $substring($body('core').body.debtorIban, 0, 4) & '**********' & $substring($body('core').body.debtorIban, $length($body('core').body.debtorIban) - 4, 4),
+        "creditorIban": $body('core').body.creditorIban,
+        "band": $header('request', 'X-Payment-Band'),
+        "idempotencyKey": $header('request', 'Idempotency-Key'),
+        "bearerForwarded": $body('core').headers.authorization = $header('request', 'Authorization'),
+        "core": {
+          "method": $body('core').method,
+          "path": $body('core').path
+        }
+      }

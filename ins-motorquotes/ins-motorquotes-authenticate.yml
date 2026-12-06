@@ -1,0 +1,13 @@
+kind: Authenticate
+apiVersion: api.ibm.com/v1
+metadata:
+  name: ins-motorquotes-authenticate
+  namespace: ins-motorquotes
+  version: '1.0.0'
+  tags: []
+  labels:
+    gatewayTypes:
+      - nano
+spec:
+  operation:
+    subscription: {}

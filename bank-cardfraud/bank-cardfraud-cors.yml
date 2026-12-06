@@ -1,0 +1,15 @@
+kind: CORS
+apiVersion: api.ibm.com/v1
+metadata:
+  name: bank-cardfraud-cors
+  namespace: bank-cardfraud
+  version: '1.0.0'
+  tags: []
+  labels:
+    gatewayTypes:
+      - nano
+spec:
+  rules:
+    - action: deny
+      originList:
+        - '*'

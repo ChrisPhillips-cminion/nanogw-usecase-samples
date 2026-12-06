@@ -1,0 +1,18 @@
+kind: API
+apiVersion: api.ibm.com/v1
+metadata:
+  name: ins-claims
+  namespace: ins-claims
+  version: '1.0.0'
+  tags: []
+  type: REST
+  description: "First notice of loss: date window, triage, duplicate detection, PII removal, queue routing and a queued fallback."
+spec:
+  api-spec:
+    $path: ./ins-claims-spec.yml
+  policy-sequence:
+    - $ref: ins-claims:ins-claims-sequence:1.0.0
+  uriSchemes:
+    $ref: ins-claims:ins-claims-uri:1.0.0
+  cors:
+    $ref: ins-claims:ins-claims-cors:1.0.0

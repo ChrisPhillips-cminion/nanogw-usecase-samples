@@ -1,0 +1,17 @@
+kind: HandlebarsTemplate
+apiVersion: api.ibm.com/v1
+metadata:
+  name: ins-motorquotes-schedule-template
+  namespace: ins-motorquotes
+  version: '1.0.0'
+  tags: []
+  labels:
+    gatewayTypes:
+      - nano
+spec:
+  input:
+    - message: request
+  template: "POLICY SCHEDULE\nQuote: {{{message.body.quoteId}}}\nPolicyholder: {{{message.body.holder.name}}}\nVehicle: {{{message.body.vehicle.registration}}}\nCover: {{{message.body.cover}}}\nAnnual premium: GBP {{{message.body.annualPremium}}}\nStarts: {{{message.body.startDate}}}\n"
+  destination:
+    messageBody:
+      message: response

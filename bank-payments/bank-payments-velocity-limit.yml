@@ -1,0 +1,17 @@
+kind: RateLimit
+apiVersion: api.ibm.com/v1
+metadata:
+  name: bank-payments-velocity-limit
+  namespace: bank-payments
+  version: '1.0.0'
+  tags: []
+  labels:
+    gatewayTypes:
+      - nano
+spec:
+  limits:
+    - limitDef:
+        name: payments-per-debtor
+        operation: consume
+        definition:
+          $ref: bank-payments:bank-payments-velocity-def:1.0.0

@@ -1,0 +1,25 @@
+kind: Cache
+apiVersion: api.ibm.com/v1
+metadata:
+  name: bank-openbanking-cache-balances
+  namespace: bank-openbanking
+  version: '1.0.0'
+  tags: []
+  labels:
+    gatewayTypes:
+      - nano
+spec:
+  inputs:
+    - custom:
+        expression: $telemetry('client_id') & '|' & $pathParameter('accountId')
+  outputs:
+    - messageBody:
+        name: response
+  expire:
+    static:
+      seconds: 10
+  execute:
+    - $ref: bank-openbanking:bank-openbanking-forward-bearer:1.0.0
+    - $ref: bank-openbanking:bank-openbanking-invoke-balances:1.0.0
+    - $ref: bank-openbanking:bank-openbanking-parse-balances:1.0.0
+    - $ref: bank-openbanking:bank-openbanking-balances-response:1.0.0

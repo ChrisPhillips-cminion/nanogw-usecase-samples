@@ -1,0 +1,37 @@
+kind: OperationSwitch
+apiVersion: api.ibm.com/v1
+metadata:
+  name: ins-motorquotes-operation-switch
+  namespace: ins-motorquotes
+  version: '1.0.0'
+  tags: []
+  labels:
+    gatewayTypes:
+      - nano
+spec:
+  cases:
+    - conditions:
+        - verbPath:
+            path: /quotes/motor
+            verb: POST
+      execute:
+        - $ref: ins-motorquotes:ins-motorquotes-parse-request:1.0.0
+        - $ref: ins-motorquotes:ins-motorquotes-validate-request:1.0.0
+        - $ref: ins-motorquotes:ins-motorquotes-eligibility:1.0.0
+        - $ref: ins-motorquotes:ins-motorquotes-guard-dob-invalid:1.0.0
+        - $ref: ins-motorquotes:ins-motorquotes-guard-under-age:1.0.0
+        - $ref: ins-motorquotes:ins-motorquotes-guard-over-age:1.0.0
+        - $ref: ins-motorquotes:ins-motorquotes-guard-licence-history:1.0.0
+        - $ref: ins-motorquotes:ins-motorquotes-guard-convictions:1.0.0
+        - $ref: ins-motorquotes:ins-motorquotes-guard-vehicle-value:1.0.0
+        - $ref: ins-motorquotes:ins-motorquotes-guard-vehicle-age:1.0.0
+        - $ref: ins-motorquotes:ins-motorquotes-cache-quote:1.0.0
+    - conditions:
+        - verbPath:
+            path: /quotes/motor/schedule
+            verb: POST
+      execute:
+        - $ref: ins-motorquotes:ins-motorquotes-parse-schedule:1.0.0
+        - $ref: ins-motorquotes:ins-motorquotes-validate-schedule:1.0.0
+        - $ref: ins-motorquotes:ins-motorquotes-schedule-template:1.0.0
+        - $ref: ins-motorquotes:ins-motorquotes-schedule-content-type:1.0.0

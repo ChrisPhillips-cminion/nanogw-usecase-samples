@@ -1,0 +1,23 @@
+kind: Try
+apiVersion: api.ibm.com/v1
+metadata:
+  name: ins-motorquotes-store-try
+  namespace: ins-motorquotes
+  version: '1.0.0'
+  tags: []
+  labels:
+    gatewayTypes:
+      - nano
+spec:
+  execute:
+    - $ref: ins-motorquotes:ins-motorquotes-store-switch:1.0.0
+    - $ref: ins-motorquotes:ins-motorquotes-parse-store:1.0.0
+    - $ref: ins-motorquotes:ins-motorquotes-set-stored-by:1.0.0
+  catch:
+    - errors:
+        - InternalError
+        - ConnectionError
+        - TimeoutError
+        - CustomError
+      execute:
+        - $ref: ins-motorquotes:ins-motorquotes-set-stored-none:1.0.0

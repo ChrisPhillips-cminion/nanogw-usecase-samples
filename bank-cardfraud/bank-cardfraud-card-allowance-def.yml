@@ -1,0 +1,20 @@
+kind: RateLimitDef
+apiVersion: api.ibm.com/v1
+metadata:
+  name: bank-cardfraud-card-allowance-def
+  namespace: bank-cardfraud
+  version: '1.0.0'
+  tags: []
+  labels:
+    gatewayTypes:
+      - nano
+spec:
+  max: 6
+  intervalLen: 1
+  intervalUnit: minute
+  extensions:
+    dp-nano-gateway:
+      apiVersion: api.ibm.com/v1
+      spec:
+        weightExpr: $number($header('request', 'X-Risk-Weight'))
+        dynamicValue: $header('request', 'X-Pan-Bin') & $header('request', 'X-Pan-Last4')

@@ -1,0 +1,25 @@
+kind: Set
+apiVersion: api.ibm.com/v1
+metadata:
+  name: ins-motorquotes-quote-response
+  namespace: ins-motorquotes
+  version: '1.0.0'
+  tags: []
+  labels:
+    gatewayTypes:
+      - nano
+spec:
+  valueType: jsonata
+  messageBody:
+    messageName: response
+    value: |
+      {
+        "quoteId": $gtid(),
+        "status": $header('request', 'X-Quote-Status'),
+        "cover": $header('request', 'X-Cover'),
+        "driverAge": $number($header('request', 'X-Driver-Age')),
+        "annualPremium": $number($header('request', 'X-Premium-Annual')),
+        "monthlyPremium": $number($header('request', 'X-Premium-Monthly')),
+        "currency": 'GBP',
+        "storedBy": $variable('storedBy')
+      }

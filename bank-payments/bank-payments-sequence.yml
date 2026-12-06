@@ -1,0 +1,18 @@
+kind: FreeFlowPolicySequence
+apiVersion: api.ibm.com/v1
+metadata:
+  name: bank-payments-sequence
+  namespace: bank-payments
+  version: '1.0.0'
+  tags: []
+  labels:
+    gatewayTypes:
+      - nano
+spec:
+  main:
+    - $ref: bank-payments:bank-payments-extract-identity:1.0.0
+    - $ref: bank-payments:bank-payments-authenticate:1.0.0
+    - $ref: bank-payments:bank-payments-authorize:1.0.0
+    - $ref: bank-payments:bank-payments-operation-switch:1.0.0
+  monitoring:
+    $ref: bank-payments:bank-payments-telemetry:1.0.0

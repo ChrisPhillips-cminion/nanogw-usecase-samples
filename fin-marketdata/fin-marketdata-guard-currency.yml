@@ -1,0 +1,14 @@
+kind: If
+apiVersion: api.ibm.com/v1
+metadata:
+  name: fin-marketdata-guard-currency
+  namespace: fin-marketdata
+  version: '1.0.0'
+  tags: []
+  labels:
+    gatewayTypes:
+      - nano
+spec:
+  condition: $not($header('request', 'X-Fx-Supported') = 'true')
+  execute:
+    - $ref: fin-marketdata:fin-marketdata-guard-currency-throw:1.0.0

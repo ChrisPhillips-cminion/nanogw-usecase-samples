@@ -1,0 +1,16 @@
+kind: Or
+apiVersion: api.ibm.com/v1
+metadata:
+  name: fin-marketdata-feed-failover
+  namespace: fin-marketdata
+  version: '1.0.0'
+  tags: []
+  labels:
+    gatewayTypes:
+      - nano
+spec:
+  options:
+    - - $ref: fin-marketdata:fin-marketdata-primary-breaker:1.0.0
+      - $ref: fin-marketdata:fin-marketdata-set-feed-primary:1.0.0
+    - - $ref: fin-marketdata:fin-marketdata-secondary-switch:1.0.0
+      - $ref: fin-marketdata:fin-marketdata-set-feed-secondary:1.0.0

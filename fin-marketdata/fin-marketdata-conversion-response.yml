@@ -1,0 +1,22 @@
+kind: Set
+apiVersion: api.ibm.com/v1
+metadata:
+  name: fin-marketdata-conversion-response
+  namespace: fin-marketdata
+  version: '1.0.0'
+  tags: []
+  labels:
+    gatewayTypes:
+      - nano
+spec:
+  valueType: jsonata
+  messageBody:
+    messageName: response
+    value: |
+      {
+        "from": $body('request').from,
+        "to": $body('request').to,
+        "amount": $body('request').amount,
+        "rate": $number($header('request', 'X-Fx-Rate')),
+        "converted": $number($header('request', 'X-Fx-Converted'))
+      }

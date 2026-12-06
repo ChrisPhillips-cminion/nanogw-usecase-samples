@@ -1,0 +1,12 @@
+kind: Plan
+apiVersion: api.ibm.com/v1
+metadata:
+  name: fin-marketdata-plan
+  namespace: fin-marketdata
+  version: '1.0.0'
+  tags: []
+  description: Default plan for fin-marketdata; unlimited quota. Limits live in the assembly.
+spec:
+  qos:
+    withQuota:
+      unlimited: {}

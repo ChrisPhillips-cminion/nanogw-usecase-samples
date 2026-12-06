@@ -1,0 +1,22 @@
+kind: Invoke
+apiVersion: api.ibm.com/v1
+metadata:
+  name: bank-openbanking-invoke-transactions
+  namespace: bank-openbanking
+  version: '1.0.0'
+  tags: []
+  labels:
+    gatewayTypes:
+      - nano
+spec:
+  endpoint:
+    http:
+      statusException:
+        - pattern: '500'
+      target:
+        url: "'http://echo.pi-sample.svc.cluster.local/echo?accountId=' & $pathParameter('accountId') & '&fromDate=' & $queryParameter('request', 'fromDate') & '&limit=' & $variable('limit')"
+        urlType: jsonata
+        timeout: 10
+        version: HTTP/1.1
+      verb: GET
+  output: core

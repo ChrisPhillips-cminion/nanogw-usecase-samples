@@ -1,0 +1,17 @@
+kind: CountLimit
+apiVersion: api.ibm.com/v1
+metadata:
+  name: ins-claims-duplicate-check
+  namespace: ins-claims
+  version: '1.0.0'
+  tags: []
+  labels:
+    gatewayTypes:
+      - nano
+spec:
+  limits:
+    - limitDef:
+        name: one-claim-per-incident
+        definition:
+          $ref: ins-claims:ins-claims-duplicate-check-def:1.0.0
+        operation: increment

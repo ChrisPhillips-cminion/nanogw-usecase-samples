@@ -1,0 +1,16 @@
+kind: Throw
+apiVersion: api.ibm.com/v1
+metadata:
+  name: ins-claims-guard-incident-invalid-throw
+  namespace: ins-claims
+  version: '1.0.0'
+  tags: []
+  labels:
+    gatewayTypes:
+      - nano
+spec:
+  error:
+    CustomError:
+      message: incident date must be a real date written YYYY-MM-DD
+      messageType: plain
+      status: 422

@@ -1,0 +1,175 @@
+
+openapi: 3.0.3
+info:
+  title: Card authorisation and fraud screening
+  version: 1.0.0
+  contact:
+    name: Nano Gateway use-case samples
+  description: |
+    # Card authorisation on the DataPower Nano Gateway
+
+    A card processor receives authorisation requests from merchants and
+    acquirers. Before the request reaches the authorisation engine the gateway
+    should reject what is plainly wrong, score what is risky, keep card data out
+    of the engine's logs, and keep working when the engine hiccups.
+
+    | Control | Policy |
+    |---|---|
+    | The body matches the contract | `Parse`, `ValidateAPISpecification` |
+    | Card number checksum (Luhn), expiry, risk score | `LuaScript` |
+    | Reject with a status and message you choose | `If` + `Throw` |
+    | Higher-risk authorisations use more of the allowance | `RateLimit` with `weightExpr` |
+    | The security code never leaves the gateway | `Remove` |
+    | The card number never reaches the engine | `Redact` |
+    | Pick the engine path (normal, or a test variant) | `Switch` |
+    | A second try when the engine fails | `Retry` |
+    | If the engine is still down, small payments are approved on the processor's behalf | `Try` / catch, `Switch`, `Set`, `Throw` |
+    | Browsers have no business calling this API | `CORS` (deny everything) |
+
+    The authorisation engine is the sample echo service. It returns what it
+    received, so the response carries proof of what the gateway sent it: the
+    redacted card number, and whether a security code arrived.
+
+    ## Risk score
+
+    | Signal | Points |
+    |---|---|
+    | Amount 500 or more | 2 |
+    | Amount 2000 or more | 4 (instead of 2) |
+    | Channel `ecom` | 1 |
+    | Merchant category code 7995, 6051 or 4829 | 3 |
+    | Merchant country is not `GB` | 1 |
+
+    Score 0-2 is `low` (weight 1), 3-5 is `medium` (weight 3), 6 or more is
+    `high` (weight 5) and is declined without calling the engine.
+
+    ## Test hook - remove before production
+
+    The header `X-Test-Engine` steers the call to a failing engine so the
+    resilience policies can be demonstrated: `flaky` fails the first attempt,
+    `down` fails every attempt. A header that lets a caller break your own
+    engine path has no place in a production API. Delete the `Switch` and the
+    two test `Invoke` policies from the sequence.
+
+servers:
+  - url: /bank-cardfraud
+tags:
+  - name: authorisations
+paths:
+  /authorisations:
+    post:
+      operationId: authorise
+      tags: [authorisations]
+      summary: Authorise a card payment
+      description: |
+        Order of checks, each one stops the request:
+
+        1. body matches the schema - `400`
+        2. the card number passes the Luhn check - `422`
+        3. the card has not expired - `422`
+        4. the risk band is not `high` - `403`
+        5. the weighted allowance is not used up (6 a minute per card: low
+           authorisations cost 1, medium cost 3) - `429`
+        6. the engine is called with the card number redacted and no security
+           code. It is retried once on failure.
+        7. if the engine still fails, an authorisation of 30 or less is
+           approved in stand-in mode; anything larger is `503`
+      parameters:
+        - name: X-Test-Engine
+          in: header
+          required: false
+          description: Test hook. `flaky` or `down`. Remove in production.
+          schema:
+            type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/AuthorisationRequest'
+      responses:
+        '200':
+          description: Approved
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Authorisation'
+        '400':
+          description: Body does not match the schema
+        '403':
+          description: Declined on risk
+        '422':
+          description: Card number or expiry invalid
+        '429':
+          description: Allowance for this card used up
+        '503':
+          description: Engine unavailable and the amount is too large for stand-in
+components:
+  schemas:
+    AuthorisationRequest:
+      type: object
+      required: [card, amount, currency, channel, merchant]
+      properties:
+        card:
+          type: object
+          required: [pan, expiry, cvv]
+          properties:
+            pan:
+              type: string
+              minLength: 12
+              maxLength: 23
+            expiry:
+              type: string
+              pattern: '^[0-9]{2}/[0-9]{2}$'
+            cvv:
+              type: string
+              pattern: '^[0-9]{3,4}$'
+        amount:
+          type: number
+          minimum: 0.01
+        currency:
+          type: string
+          enum: [GBP, EUR, USD]
+        channel:
+          type: string
+          enum: [pos, ecom, atm]
+        merchant:
+          type: object
+          required: [id, mcc, country]
+          properties:
+            id:
+              type: string
+            mcc:
+              type: string
+              pattern: '^[0-9]{4}$'
+            country:
+              type: string
+              pattern: '^[A-Z]{2}$'
+    Authorisation:
+      type: object
+      properties:
+        authorisationId:
+          type: string
+        decision:
+          type: string
+        mode:
+          type: string
+          description: ONLINE when the engine answered, STAND_IN when the gateway approved.
+        amount:
+          type: number
+        currency:
+          type: string
+        riskBand:
+          type: string
+        riskScore:
+          type: integer
+        card:
+          type: object
+          properties:
+            bin:
+              type: string
+            last4:
+              type: string
+        upstream:
+          type: object
+          description: What the engine received. Absent in stand-in mode.

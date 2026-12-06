@@ -1,0 +1,14 @@
+kind: If
+apiVersion: api.ibm.com/v1
+metadata:
+  name: bank-cardfraud-guard-risk
+  namespace: bank-cardfraud
+  version: '1.0.0'
+  tags: []
+  labels:
+    gatewayTypes:
+      - nano
+spec:
+  condition: $header('request', 'X-Risk-Band') = 'high'
+  execute:
+    - $ref: bank-cardfraud:bank-cardfraud-guard-risk-throw:1.0.0

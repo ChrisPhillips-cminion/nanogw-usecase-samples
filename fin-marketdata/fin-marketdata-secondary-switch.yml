@@ -1,0 +1,17 @@
+kind: Switch
+apiVersion: api.ibm.com/v1
+metadata:
+  name: fin-marketdata-secondary-switch
+  namespace: fin-marketdata
+  version: '1.0.0'
+  tags: []
+  labels:
+    gatewayTypes:
+      - nano
+spec:
+  cases:
+    - condition: $header('request', 'X-Test-Feed') = 'both-down'
+      execute:
+        - $ref: fin-marketdata:fin-marketdata-secondary-down:1.0.0
+  otherwise:
+    - $ref: fin-marketdata:fin-marketdata-secondary-live:1.0.0

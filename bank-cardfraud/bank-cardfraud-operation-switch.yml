@@ -1,0 +1,28 @@
+kind: OperationSwitch
+apiVersion: api.ibm.com/v1
+metadata:
+  name: bank-cardfraud-operation-switch
+  namespace: bank-cardfraud
+  version: '1.0.0'
+  tags: []
+  labels:
+    gatewayTypes:
+      - nano
+spec:
+  cases:
+    - conditions:
+        - verbPath:
+            path: /authorisations
+            verb: POST
+      execute:
+        - $ref: bank-cardfraud:bank-cardfraud-parse-request:1.0.0
+        - $ref: bank-cardfraud:bank-cardfraud-validate-request:1.0.0
+        - $ref: bank-cardfraud:bank-cardfraud-card-checks:1.0.0
+        - $ref: bank-cardfraud:bank-cardfraud-guard-pan:1.0.0
+        - $ref: bank-cardfraud:bank-cardfraud-guard-expiry-invalid:1.0.0
+        - $ref: bank-cardfraud:bank-cardfraud-guard-expired:1.0.0
+        - $ref: bank-cardfraud:bank-cardfraud-guard-risk:1.0.0
+        - $ref: bank-cardfraud:bank-cardfraud-card-allowance:1.0.0
+        - $ref: bank-cardfraud:bank-cardfraud-remove-cvv:1.0.0
+        - $ref: bank-cardfraud:bank-cardfraud-redact-pan:1.0.0
+        - $ref: bank-cardfraud:bank-cardfraud-engine-try:1.0.0

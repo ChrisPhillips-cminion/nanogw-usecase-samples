@@ -1,0 +1,14 @@
+kind: If
+apiVersion: api.ibm.com/v1
+metadata:
+  name: bank-payments-guard-amount-precision
+  namespace: bank-payments
+  version: '1.0.0'
+  tags: []
+  labels:
+    gatewayTypes:
+      - nano
+spec:
+  condition: $not($header('request', 'X-Amount-Precision-Valid') = 'true')
+  execute:
+    - $ref: bank-payments:bank-payments-guard-amount-precision-throw:1.0.0

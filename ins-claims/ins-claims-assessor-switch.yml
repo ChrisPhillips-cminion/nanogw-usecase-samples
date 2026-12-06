@@ -1,0 +1,17 @@
+kind: Switch
+apiVersion: api.ibm.com/v1
+metadata:
+  name: ins-claims-assessor-switch
+  namespace: ins-claims
+  version: '1.0.0'
+  tags: []
+  labels:
+    gatewayTypes:
+      - nano
+spec:
+  cases:
+    - condition: $header('request', 'X-Test-Assessor') = 'down'
+      execute:
+        - $ref: ins-claims:ins-claims-assessor-down:1.0.0
+  otherwise:
+    - $ref: ins-claims:ins-claims-assessor-live:1.0.0

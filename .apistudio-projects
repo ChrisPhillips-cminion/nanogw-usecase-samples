@@ -1,0 +1,58 @@
+{
+  "projects": {
+    "bank-payments": {
+      "id": "bankpaymuc",
+      "description": "Idempotent payment initiation: validation, IBAN checks, approval limit, velocity limit and token forwarding.",
+      "tags": [
+        "nanogw",
+        "usecase"
+      ],
+      "lastUpdated": 1796200000000
+    },
+    "bank-openbanking": {
+      "id": "bankopenuc",
+      "description": "PSD2-style account information: consent checks, scanner blocking, unattended-call limit and caching.",
+      "tags": [
+        "nanogw",
+        "usecase"
+      ],
+      "lastUpdated": 1796200000000
+    },
+    "bank-cardfraud": {
+      "id": "bankcarduc",
+      "description": "Card authorisation: Luhn and expiry checks, risk scoring, weighted rate limit, redaction, retry and stand-in approval.",
+      "tags": [
+        "nanogw",
+        "usecase"
+      ],
+      "lastUpdated": 1796200000000
+    },
+    "ins-motorquotes": {
+      "id": "insmotoruc",
+      "description": "Motor insurance quoting: appetite rules, premium rating, quote cache, load-balanced quote store and a plain-text policy schedule.",
+      "tags": [
+        "nanogw",
+        "usecase"
+      ],
+      "lastUpdated": 1796200000000
+    },
+    "ins-claims": {
+      "id": "insclaimuc",
+      "description": "First notice of loss: date window, triage, duplicate detection, PII removal, queue routing and a queued fallback.",
+      "tags": [
+        "nanogw",
+        "usecase"
+      ],
+      "lastUpdated": 1796200000000
+    },
+    "fin-marketdata": {
+      "id": "finmarkeuc",
+      "description": "Market data and FX: feed failover with a circuit breaker, weighted rate limit behind a cache, and an FX rate table.",
+      "tags": [
+        "nanogw",
+        "usecase"
+      ],
+      "lastUpdated": 1796200000000
+    }
+  }
+}

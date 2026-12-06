@@ -1,0 +1,20 @@
+kind: Set
+apiVersion: api.ibm.com/v1
+metadata:
+  name: bank-payments-status-response
+  namespace: bank-payments
+  version: '1.0.0'
+  tags: []
+  labels:
+    gatewayTypes:
+      - nano
+spec:
+  valueType: jsonata
+  messageBody:
+    messageName: response
+    value: |
+      {
+        "paymentId": $body('statusResult').query.paymentId,
+        "status": 'SETTLED',
+        "source": 'core-banking-sample'
+      }

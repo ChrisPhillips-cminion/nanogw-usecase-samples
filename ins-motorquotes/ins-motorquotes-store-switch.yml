@@ -1,0 +1,17 @@
+kind: Switch
+apiVersion: api.ibm.com/v1
+metadata:
+  name: ins-motorquotes-store-switch
+  namespace: ins-motorquotes
+  version: '1.0.0'
+  tags: []
+  labels:
+    gatewayTypes:
+      - nano
+spec:
+  cases:
+    - condition: $header('request', 'X-Test-Store') = 'down'
+      execute:
+        - $ref: ins-motorquotes:ins-motorquotes-store-down:1.0.0
+  otherwise:
+    - $ref: ins-motorquotes:ins-motorquotes-store-lb:1.0.0

@@ -1,0 +1,14 @@
+kind: If
+apiVersion: api.ibm.com/v1
+metadata:
+  name: bank-payments-guard-payment-id
+  namespace: bank-payments
+  version: '1.0.0'
+  tags: []
+  labels:
+    gatewayTypes:
+      - nano
+spec:
+  condition: $substringBefore($pathParameter('paymentId'), '-') != 'PAY'
+  execute:
+    - $ref: bank-payments:bank-payments-guard-payment-id-throw:1.0.0

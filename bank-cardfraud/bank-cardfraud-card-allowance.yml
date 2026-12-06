@@ -1,0 +1,17 @@
+kind: RateLimit
+apiVersion: api.ibm.com/v1
+metadata:
+  name: bank-cardfraud-card-allowance
+  namespace: bank-cardfraud
+  version: '1.0.0'
+  tags: []
+  labels:
+    gatewayTypes:
+      - nano
+spec:
+  limits:
+    - limitDef:
+        name: weighted-per-card
+        operation: consume
+        definition:
+          $ref: bank-cardfraud:bank-cardfraud-card-allowance-def:1.0.0

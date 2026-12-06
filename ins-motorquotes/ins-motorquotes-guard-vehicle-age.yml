@@ -1,0 +1,14 @@
+kind: If
+apiVersion: api.ibm.com/v1
+metadata:
+  name: ins-motorquotes-guard-vehicle-age
+  namespace: ins-motorquotes
+  version: '1.0.0'
+  tags: []
+  labels:
+    gatewayTypes:
+      - nano
+spec:
+  condition: $header('request', 'X-Eligibility') = 'vehicle-age'
+  execute:
+    - $ref: ins-motorquotes:ins-motorquotes-guard-vehicle-age-throw:1.0.0

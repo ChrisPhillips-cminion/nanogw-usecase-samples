@@ -1,0 +1,18 @@
+kind: FreeFlowPolicySequence
+apiVersion: api.ibm.com/v1
+metadata:
+  name: ins-claims-sequence
+  namespace: ins-claims
+  version: '1.0.0'
+  tags: []
+  labels:
+    gatewayTypes:
+      - nano
+spec:
+  main:
+    - $ref: ins-claims:ins-claims-extract-identity:1.0.0
+    - $ref: ins-claims:ins-claims-authenticate:1.0.0
+    - $ref: ins-claims:ins-claims-authorize:1.0.0
+    - $ref: ins-claims:ins-claims-operation-switch:1.0.0
+  monitoring:
+    $ref: ins-claims:ins-claims-telemetry:1.0.0

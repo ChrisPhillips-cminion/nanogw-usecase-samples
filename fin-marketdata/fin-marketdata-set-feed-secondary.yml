@@ -1,0 +1,15 @@
+kind: Set
+apiVersion: api.ibm.com/v1
+metadata:
+  name: fin-marketdata-set-feed-secondary
+  namespace: fin-marketdata
+  version: '1.0.0'
+  tags: []
+  labels:
+    gatewayTypes:
+      - nano
+spec:
+  valueType: jsonata
+  variable:
+    name: feed
+    value: "'secondary'"

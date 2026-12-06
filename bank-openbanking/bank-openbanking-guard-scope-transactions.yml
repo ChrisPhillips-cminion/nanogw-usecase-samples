@@ -1,0 +1,14 @@
+kind: If
+apiVersion: api.ibm.com/v1
+metadata:
+  name: bank-openbanking-guard-scope-transactions
+  namespace: bank-openbanking
+  version: '1.0.0'
+  tags: []
+  labels:
+    gatewayTypes:
+      - nano
+spec:
+  condition: $not($contains($header('request', 'X-Consent-Scope'), 'transactions'))
+  execute:
+    - $ref: bank-openbanking:bank-openbanking-guard-scope-transactions-throw:1.0.0

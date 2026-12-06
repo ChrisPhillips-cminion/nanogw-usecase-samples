@@ -1,0 +1,29 @@
+kind: Set
+apiVersion: api.ibm.com/v1
+metadata:
+  name: bank-openbanking-balances-response
+  namespace: bank-openbanking
+  version: '1.0.0'
+  tags: []
+  labels:
+    gatewayTypes:
+      - nano
+spec:
+  valueType: jsonata
+  messageBody:
+    messageName: response
+    value: |
+      {
+        "accountId": $pathParameter('accountId'),
+        "requestId": $header('request', 'X-Request-Id'),
+        "balances": [
+          { "type": 'closingBooked', "amount": '1250.40', "currency": 'GBP' },
+          { "type": 'interimAvailable', "amount": '1100.40', "currency": 'GBP' }
+        ],
+        "upstream": {
+          "path": $body('core').path,
+          "accountId": $body('core').query.accountId,
+          "type": $body('core').query.type,
+          "bearerForwarded": $body('core').headers.authorization = $header('request', 'Authorization')
+        }
+      }

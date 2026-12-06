@@ -1,0 +1,22 @@
+kind: Set
+apiVersion: api.ibm.com/v1
+metadata:
+  name: bank-openbanking-consent-response
+  namespace: bank-openbanking
+  version: '1.0.0'
+  tags: []
+  labels:
+    gatewayTypes:
+      - nano
+spec:
+  valueType: jsonata
+  messageBody:
+    messageName: response
+    value: |
+      {
+        "consentId": $gtid(),
+        "status": 'AWAITING_AUTHORISATION',
+        "validDays": $number($header('request', 'X-Consent-Days')),
+        "permissions": $body('request').permissions,
+        "expirationDate": $body('request').expirationDate
+      }

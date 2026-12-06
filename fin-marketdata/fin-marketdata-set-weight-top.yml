@@ -1,0 +1,16 @@
+kind: Set
+apiVersion: api.ibm.com/v1
+metadata:
+  name: fin-marketdata-set-weight-top
+  namespace: fin-marketdata
+  version: '1.0.0'
+  tags: []
+  labels:
+    gatewayTypes:
+      - nano
+spec:
+  messageHeader:
+    messageName: request
+    action: set
+    headerName: X-Request-Weight
+    value: "1"

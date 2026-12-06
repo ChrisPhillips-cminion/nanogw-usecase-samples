@@ -1,0 +1,11 @@
+# macOS
+.DS_Store
+
+# build artifacts (published as GitHub release assets, not committed)
+*.zip
+
+# node (tests)
+node_modules/
+
+# live-test scratch
+*.log

@@ -1,0 +1,22 @@
+kind: SQLInjectionFilter
+apiVersion: api.ibm.com/v1
+metadata:
+  name: bank-payments-sqli-uri
+  namespace: bank-payments
+  version: '1.0.0'
+  tags: []
+  labels:
+    gatewayTypes:
+      - nano
+spec:
+  filterOn: uri
+  injectionRules:
+    predefined:
+      - likeMatch
+      - escapeSequence
+      - keywordInjection
+      - metacharacters
+      - oracleBufferOverflow
+      - simpleMetacharacters
+    custom: []
+  message: request

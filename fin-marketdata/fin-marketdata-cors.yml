@@ -1,0 +1,24 @@
+kind: CORS
+apiVersion: api.ibm.com/v1
+metadata:
+  name: fin-marketdata-cors
+  namespace: fin-marketdata
+  version: '1.0.0'
+  tags: []
+  labels:
+    gatewayTypes:
+      - nano
+spec:
+  rules:
+    - action: allow
+      originList:
+        - https://dashboard.example.test
+      allowMethods: [GET, POST, OPTIONS]
+      allowHeaders: [Content-Type]
+      exposeHeaders:
+        predefined: true
+        backend: true
+      allowCredentials: false
+    - action: deny
+      originList:
+        - '*'

@@ -1,0 +1,15 @@
+kind: CORS
+apiVersion: api.ibm.com/v1
+metadata:
+  name: bank-payments-cors
+  namespace: bank-payments
+  version: '1.0.0'
+  tags: []
+  labels:
+    gatewayTypes:
+      - nano
+spec:
+  rules:
+    - action: allow
+      originList:
+        - '*'

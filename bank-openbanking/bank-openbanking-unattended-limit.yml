@@ -1,0 +1,17 @@
+kind: RateLimit
+apiVersion: api.ibm.com/v1
+metadata:
+  name: bank-openbanking-unattended-limit
+  namespace: bank-openbanking
+  version: '1.0.0'
+  tags: []
+  labels:
+    gatewayTypes:
+      - nano
+spec:
+  limits:
+    - limitDef:
+        name: unattended-per-account
+        operation: consume
+        definition:
+          $ref: bank-openbanking:bank-openbanking-unattended-limit-def:1.0.0

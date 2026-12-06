@@ -1,0 +1,14 @@
+kind: If
+apiVersion: api.ibm.com/v1
+metadata:
+  name: bank-openbanking-if-unattended
+  namespace: bank-openbanking
+  version: '1.0.0'
+  tags: []
+  labels:
+    gatewayTypes:
+      - nano
+spec:
+  condition: $not($exists($header('request', 'PSU-IP-Address')))
+  execute:
+    - $ref: bank-openbanking:bank-openbanking-unattended-limit:1.0.0

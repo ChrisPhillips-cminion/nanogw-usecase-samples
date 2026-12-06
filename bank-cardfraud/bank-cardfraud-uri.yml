@@ -1,0 +1,13 @@
+kind: URISchemes
+apiVersion: api.ibm.com/v1
+metadata:
+  name: bank-cardfraud-uri
+  namespace: bank-cardfraud
+  version: '1.0.0'
+  tags: []
+  labels:
+    gatewayTypes:
+      - nano
+spec:
+  uriSchemes:
+    - https

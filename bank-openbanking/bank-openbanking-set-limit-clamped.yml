@@ -1,0 +1,15 @@
+kind: Set
+apiVersion: api.ibm.com/v1
+metadata:
+  name: bank-openbanking-set-limit-clamped
+  namespace: bank-openbanking
+  version: '1.0.0'
+  tags: []
+  labels:
+    gatewayTypes:
+      - nano
+spec:
+  valueType: jsonata
+  variable:
+    name: limit
+    value: $string($max([$min([$number($queryParameter('request', 'limit')), 100]), 1]))

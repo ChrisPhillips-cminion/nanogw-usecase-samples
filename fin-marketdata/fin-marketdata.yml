@@ -1,0 +1,18 @@
+kind: API
+apiVersion: api.ibm.com/v1
+metadata:
+  name: fin-marketdata
+  namespace: fin-marketdata
+  version: '1.0.0'
+  tags: []
+  type: REST
+  description: "Market data and FX: feed failover with a circuit breaker, weighted rate limit behind a cache, and an FX rate table."
+spec:
+  api-spec:
+    $path: ./fin-marketdata-spec.yml
+  policy-sequence:
+    - $ref: fin-marketdata:fin-marketdata-sequence:1.0.0
+  uriSchemes:
+    $ref: fin-marketdata:fin-marketdata-uri:1.0.0
+  cors:
+    $ref: fin-marketdata:fin-marketdata-cors:1.0.0

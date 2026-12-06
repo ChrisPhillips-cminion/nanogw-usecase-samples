@@ -1,0 +1,14 @@
+kind: If
+apiVersion: api.ibm.com/v1
+metadata:
+  name: bank-cardfraud-guard-pan
+  namespace: bank-cardfraud
+  version: '1.0.0'
+  tags: []
+  labels:
+    gatewayTypes:
+      - nano
+spec:
+  condition: $not($header('request', 'X-Pan-Valid') = 'true')
+  execute:
+    - $ref: bank-cardfraud:bank-cardfraud-guard-pan-throw:1.0.0
