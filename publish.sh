@@ -145,7 +145,7 @@ for p in $PROJECTS; do
   url=$(python3 - "$prod" <<'PY'
 import json, os, sys, urllib.request, urllib.error
 # reuse the policy-repo helper: it knows how to read the JWT
-sys.path.insert(0, "/home/chris/dos/nanogw-policy-samples")
+sys.path.insert(0, os.environ.get("NANOGW_POLICY_SAMPLES", "../nanogw-policy-samples"))
 import catalog
 CAT = os.environ.get("NANOGW_CATALOG", "sandbox")
 CAT_ID = {"sandbox": "00000000-0000-4000-8000-838bd6e858a3"}[CAT]
